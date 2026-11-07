@@ -4,12 +4,12 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer',
   {
     variants: {
       variant: {
         default:
-          'bg-primary text-primary-fg hover:opacity-90 active:scale-[0.99] border border-transparent shadow-token',
+          'bg-primary text-primary-fg hover:opacity-95 active:scale-[0.99] border border-transparent shadow-token',
         outline:
           'border border-line bg-surface text-ink hover:bg-ivory active:scale-[0.99]',
         secondary:
@@ -17,16 +17,16 @@ const buttonVariants = cva(
         ghost:
           'text-ink hover:bg-ivory active:scale-[0.99]',
         destructive:
-          'bg-danger text-primary-fg hover:opacity-90 active:scale-[0.99] border border-transparent shadow-token',
+          'bg-danger text-primary-fg hover:opacity-95 active:scale-[0.99] border border-transparent shadow-token',
         link:
-          'text-primary underline-offset-4 hover:underline p-0 h-auto',
+          'text-primary underline-offset-4 hover:underline p-0 h-auto min-h-0 min-w-0',
       },
       size: {
-        default: 'h-10 ps-4 pe-4 py-2 rounded-[10px]',
-        sm: 'h-8 ps-3 pe-3 text-xs rounded-[8px]',
-        lg: 'h-12 ps-6 pe-6 text-base rounded-[10px]',
-        icon: 'size-10 rounded-[10px]',
-        iconSm: 'size-8 rounded-[8px]',
+        default: 'h-10 min-h-[44px] ps-4 pe-4 py-2 rounded-[10px]',
+        sm: 'h-9 min-h-[36px] sm:min-h-[36px] ps-3 pe-3 text-xs rounded-[8px]',
+        lg: 'h-12 min-h-[48px] ps-6 pe-6 text-base rounded-[10px]',
+        icon: 'size-11 min-h-[44px] min-w-[44px] rounded-[10px]',
+        iconSm: 'size-9 min-h-[36px] min-w-[36px] rounded-[8px]',
       },
     },
     defaultVariants: {

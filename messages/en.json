@@ -263,7 +263,30 @@
     "navFinances": "Budget & Grants",
     "navSettings": "Club Settings",
     "collapseSidebar": "Collapse Sidebar",
-    "expandSidebar": "Expand Sidebar"
+    "expandSidebar": "Expand Sidebar",
+    "tabTasks": "Field Tasks Board",
+    "tabTicketPreview": "Entry Pass & QR Preview",
+    "tabGovernance": "Governance & Approvals",
+    "tabFinances": "Budget & Minor Allocation",
+    "tabUploads": "Document Uploads",
+    "financialOverview": "Minor Units Budget Governance (Piastres)",
+    "allocatedTotal": "Total Approved Budget",
+    "largestRemainderExplanation": "Apportioned using the Largest Remainder algorithm to eliminate piastre rounding loss and guarantee exact mathematical sum",
+    "committeeTech": "Technical Committee",
+    "committeeLogistics": "Logistics & Field Committee",
+    "committeeMedia": "Media & Public Relations",
+    "sampleAttendee": "Seifeldin Ahmed Osman",
+    "sampleEvent": "Collegiate AI Hackathon 2026",
+    "sampleVenue": "Grand Assembly Hall - Engineering Complex",
+    "sampleClub": "Google Developer Student Clubs",
+    "taskDesign": "Design Summit Visual Identity",
+    "taskSponsor": "Draft Corporate Sponsorship Brochure",
+    "taskPermits": "Secure Audio/Visual Equipment Campus Permits",
+    "taskVolunteers": "Train Field Stewards & Delegate Ushers",
+    "auditRequester": "Student Organizer (Applicant)",
+    "auditLeader": "Student Activity President",
+    "auditAdvisor": "Academic Faculty Advisor",
+    "auditYouthCare": "Youth Care General Director"
   },
   "registrationDemo": {
     "title": "Application for Student Activities",
@@ -321,5 +344,113 @@
     },
     "copyright": "All rights reserved. Mehwar Student Activities Platform 2026",
     "regionNotice": "Arab Republic of Egypt and MENA Region"
+  },
+  "apiErrors": {
+    "ERR_INTERNAL": "An unexpected server error occurred, please try again later",
+    "ERR_UNAUTHORIZED": "Session expired or unauthorized, please sign in again",
+    "ERR_FORBIDDEN": "You do not have the required academic permissions to perform this action",
+    "ERR_ENTITY_NOT_FOUND": "The requested entity was not found or has been moved",
+    "ERR_CONCURRENT_MODIFICATION": "This record was updated by another user, please refresh before continuing",
+    "ERR_IDEMPOTENCY_CONFLICT": "An identical request is currently processing",
+    "ERR_INSUFFICIENT_FUNDS": "The remaining approved budget is insufficient to complete this disbursement",
+    "ERR_VALIDATION_FAILED": "The submitted data does not meet academic accreditation requirements",
+    "HTTP_400": "Invalid request payload",
+    "HTTP_404": "Requested resource not found",
+    "HTTP_500": "Unable to communicate with the central activity server",
+    "default": "Operation could not be completed, please verify and try again"
+  },
+  "ui": {
+    "statTile": {
+      "noData": "No data",
+      "formulaLabel": "Approved Calculation Formula",
+      "trendUp": "{value}% increase compared to previous period",
+      "trendDown": "{value}% decrease compared to previous period",
+      "neutral": "Stable rate compared to previous period"
+    },
+    "dataTable": {
+      "columns": "Displayed Columns",
+      "exportCsv": "Export CSV",
+      "next": "Next",
+      "prev": "Previous",
+      "page": "Page",
+      "showing": "Showing {from} to {to} of {total} records",
+      "noResults": "No records matching the current criteria",
+      "searchPlaceholder": "Filter displayed records...",
+      "rowsPerPage": "Rows per page",
+      "allColumns": "All Columns"
+    },
+    "kanban": {
+      "moveNext": "Move to next column",
+      "movePrev": "Return to previous column",
+      "noTasks": "No tasks listed in this column",
+      "taskCount": "{count} tasks",
+      "priorityHigh": "High Priority",
+      "priorityMedium": "Medium Priority",
+      "priorityLow": "Low Priority",
+      "assignee": "Executive Lead",
+      "dueDate": "Due Date"
+    },
+    "qrTicket": {
+      "ticketHeader": "Student Event Entry Pass",
+      "officialPass": "Official Pass",
+      "scanNotice": "Please present this digital pass at check-in gate for on-site registration",
+      "addToCalendar": "Add to Calendar",
+      "downloadTicket": "Download Pass",
+      "seatNumber": "Seat Number",
+      "tier": "Access Tier",
+      "generalAdmission": "General Admission",
+      "vip": "VIP Dignitary",
+      "delegate": "Official Student Delegate",
+      "attendee": "Participant Name",
+      "organization": "Host Organization",
+      "location": "Venue and Hall",
+      "validUntil": "Valid Until"
+    },
+    "approvalStepper": {
+      "auditTrailTitle": "Institutional Governance and Audit Trail",
+      "draft": "Activity Draft",
+      "submitted": "Submitted",
+      "review": "Youth Care Review",
+      "approved": "Officially Approved",
+      "rejected": "Rejected",
+      "paid": "Disbursed",
+      "reversed": "Reversed",
+      "approver": "Approver",
+      "date": "Date and Time",
+      "notes": "Administrative Notes",
+      "selfApprovalBlocked": "Self-approval is prohibited under university governance bylaws",
+      "approveAction": "Approve and Forward",
+      "rejectAction": "Reject Request"
+    },
+    "datePicker": {
+      "selectDate": "Select Date",
+      "selectRange": "Select Date Range",
+      "today": "Today",
+      "clear": "Reset",
+      "prevMonth": "Previous Month",
+      "nextMonth": "Next Month",
+      "gregorianNotice": "Standard Gregorian Calendar"
+    },
+    "fileDropzone": {
+      "dropPrompt": "Drag and drop files here, or click to browse",
+      "dropActive": "Drop file to initiate upload",
+      "supportedFormats": "Images up to 5MB (PNG, JPG, WebP) and documents up to 10MB (PDF)",
+      "fileSizeExceeded": "File size exceeds the allowed limit of {maxSize}MB",
+      "unsupportedType": "File format not supported, please select a valid file",
+      "uploading": "Uploading file to secure object storage...",
+      "uploadSuccess": "File uploaded successfully",
+      "uploadFailed": "Failed to upload file, please try again",
+      "removeFile": "Remove uploaded file"
+    },
+    "emptyState": {
+      "defaultTitle": "No records found",
+      "defaultDescription": "No items matching this section were found yet",
+      "defaultAction": "Add new record",
+      "clearFilters": "Clear filters"
+    },
+    "verified": {
+      "badge": "Verified",
+      "tooltip": "Officially verified entity by Youth Care and University Administration"
+    }
   }
 }
