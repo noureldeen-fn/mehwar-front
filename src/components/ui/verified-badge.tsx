@@ -48,3 +48,5 @@ export function VerifiedBadge({
     </span>
   );
 }
+
+export { VerifiedBadge as VerifiedBrassBadge };

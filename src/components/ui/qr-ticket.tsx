@@ -253,3 +253,5 @@ export function QrTicketCard({
     </div>
   );
 }
+
+export { QrTicketCard as QrTicket };

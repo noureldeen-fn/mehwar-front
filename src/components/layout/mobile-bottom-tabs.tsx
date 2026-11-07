@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
-import { Home, Compass, Calendar, LayoutDashboard } from 'lucide-react';
+import { Home, Compass, Calendar, LayoutDashboard, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function MobileBottomTabs() {
@@ -35,6 +35,12 @@ export function MobileBottomTabs() {
       icon: LayoutDashboard,
       isActive: pathname.startsWith('/studio'),
     },
+    {
+      href: '/me',
+      label: tNav('myWorkspace'),
+      icon: User,
+      isActive: pathname.startsWith('/me') || pathname.startsWith('/p/'),
+    },
   ];
 
   return (
@@ -42,7 +48,7 @@ export function MobileBottomTabs() {
       className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-line bg-surface/95 transition-colors"
       aria-label="Mobile Bottom Navigation"
     >
-      <div className="grid grid-cols-4 h-16 max-w-md mx-auto items-center px-2">
+      <div className="grid grid-cols-5 h-16 max-w-md mx-auto items-center px-1">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           return (

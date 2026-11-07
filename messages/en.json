@@ -30,7 +30,9 @@
     "tabHome": "Home",
     "tabClubs": "Clubs",
     "tabEvents": "Events",
-    "tabStudio": "Studio"
+    "tabStudio": "Studio",
+    "myWorkspace": "Student Workspace",
+    "myProfile": "Verified Profile"
   },
   "common": {
     "verified": "Official Verified",
@@ -609,6 +611,133 @@
     "verified": {
       "badge": "Verified",
       "tooltip": "Officially verified entity by Youth Care and University Administration"
+    }
+  },
+  "studentWorkspace": {
+    "title": "Student Workspace",
+    "subtitle": "Your verified activity hub, event passes, and collegiate portfolio",
+    "viewPublicProfile": "View Public Profile",
+    "quickStats": {
+      "activeTickets": "Active Tickets",
+      "activitiesJoined": "Collegiate Activities",
+      "verifiedHours": "Verified Hours",
+      "profileStrength": "Profile Strength"
+    },
+    "completeness": {
+      "title": "Verified Profile Completion",
+      "description": "Complete remaining verification steps to boost eligibility for university recommendations and partner grants",
+      "percentage": "{percent}% completed",
+      "actionPrompt": "Complete checklist items"
+    },
+    "tickets": {
+      "title": "Active QR Event Tickets",
+      "description": "Instant scannable passes for your upcoming registered campus events",
+      "viewPass": "View QR Pass",
+      "noTicketsTitle": "No active event tickets",
+      "noTicketsDesc": "Browse campus events and reserve your pass to appear here",
+      "browseEvents": "Discover Events",
+      "scanInstructions": "Show this pass at venue entrance scanner",
+      "statusActive": "Confirmed Pass",
+      "statusCheckedIn": "Checked In"
+    },
+    "activities": {
+      "title": "My Student Activities",
+      "description": "Clubs and student associations where you hold verified membership or leadership roles",
+      "openStudio": "Open Studio",
+      "viewPublic": "View Activity Page",
+      "roleLead": "Committee Lead",
+      "roleMember": "Member",
+      "roleBoard": "Board Officer",
+      "noActivitiesTitle": "No activities joined yet",
+      "noActivitiesDesc": "Explore student clubs across universities and apply to open recruitment tracks",
+      "browseActivities": "Explore Clubs"
+    },
+    "opportunities": {
+      "title": "Saved Opportunities & Deadlines",
+      "description": "Bookmarked recruitment openings and high-priority event deadlines sorted by urgency",
+      "daysLeft": "{days} days left",
+      "hoursLeft": "{hours} hours left",
+      "dueSoon": "Closing Soon",
+      "applyNow": "Apply Now",
+      "viewDetails": "View Details",
+      "noOpportunitiesTitle": "No saved opportunities",
+      "noOpportunitiesDesc": "Bookmark recruitment tracks and conferences from the explore page to track deadlines",
+      "exploreOpportunities": "Browse Opportunities"
+    }
+  },
+  "verifiedProfile": {
+    "title": "Verified Career Profile",
+    "share": "Share & Privacy",
+    "exportCv": "Export Verified CV",
+    "backToWorkspace": "Student Workspace",
+    "verificationSeal": "Verified by University Affiliation and Student Union Records",
+    "verifiedId": "Verification ID",
+    "graduation": "Graduation",
+    "privacyModal": {
+      "title": "Profile Share & Privacy Controls",
+      "description": "Manage who can view your verified student credentials and portfolio",
+      "publicVisibility": "Public Profile Visibility",
+      "publicVisibilityDesc": "Allow companies and student recruiters to view your verified achievements",
+      "showCredentials": "Show Official Verification IDs",
+      "showCredentialsDesc": "Display tamper-proof accreditation identifiers on all timeline records",
+      "copyLink": "Copy Profile Link",
+      "linkCopied": "Profile link copied to clipboard",
+      "qrTitle": "Profile QR Card",
+      "qrDesc": "Scan to view this verified student profile directly"
+    },
+    "tabs": {
+      "timeline": "Verified Timeline",
+      "skills": "Skills with Evidence",
+      "certificates": "Certificates & Honors"
+    },
+    "timeline": {
+      "title": "Verified Chronological Record",
+      "subtitle": "Tamper-proof evidence of leadership, completed tasks, and university attendance",
+      "verifiedBy": "Verified By",
+      "credential": "Credential",
+      "viewActivity": "View Verifying Activity",
+      "emptyTitle": "No verified records yet",
+      "emptyDesc": "Participate in registered student events and studio tasks to build your verified record"
+    },
+    "skills": {
+      "title": "Skills Backed by Evidence",
+      "subtitle": "Competencies validated through documented student activity participation",
+      "verifiedEvidence": "{count} verified contributions",
+      "suggestedSectionTitle": "Suggested Skills from Recent Activity",
+      "suggestedSectionDesc": "These skills were automatically detected from your verified roles and event participation. Review and accept them to show on your public profile.",
+      "accept": "Accept Skill",
+      "reject": "Decline",
+      "acceptedBadge": "Accepted",
+      "pendingBadge": "Pending Confirmation",
+      "viewEvidence": "View Evidence",
+      "evidenceFor": "Evidence for",
+      "noSkillsTitle": "No skills added yet",
+      "noSkillsDesc": "Skills will appear as you complete verified tasks and attend sessions"
+    },
+    "certificates": {
+      "title": "Accredited Certificates & Achievements",
+      "subtitle": "Official credentials issued and digitally endorsed by recognized collegiate entities",
+      "issuedBy": "Issued by",
+      "issueDate": "Issue Date",
+      "credentialId": "Credential ID",
+      "download": "Print / Download Certificate",
+      "verifyOnline": "Verify Credential",
+      "noCertificatesTitle": "No certificates issued yet",
+      "noCertificatesDesc": "Certificates issued by student activities and universities will appear here"
+    },
+    "cvModal": {
+      "title": "Export Verified ATS-Friendly CV",
+      "description": "Generate an ATS-compliant resume containing exclusively verified credentials and accepted skills",
+      "localeToggle": "CV Language",
+      "printAction": "Print / Save as PDF",
+      "close": "Close Preview",
+      "verifiedWatermark": "Official Mehwar Verified Credential Record",
+      "summary": "Professional Summary",
+      "education": "University Education",
+      "verifiedExperience": "Verified Student Leadership & Operations",
+      "technicalSkills": "Validated Skills & Competencies",
+      "certifications": "Accreditations & Certificates",
+      "credentialRef": "Accreditation ID"
     }
   }
 }

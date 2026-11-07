@@ -759,3 +759,552 @@ export function getEventBySlug(slug: string): EventItem | undefined {
 export function getUniversityBySlug(slug: string): UniversityItem | undefined {
   return UNIVERSITIES.find((u) => u.slug === slug);
 }
+
+export interface CompletenessItem {
+  id: string;
+  label: string;
+  labelAr: string;
+  completed: boolean;
+}
+
+export interface StudentProfile {
+  handle: string;
+  name: string;
+  nameAr: string;
+  avatarUrl?: string;
+  headline: string;
+  headlineAr: string;
+  university: string;
+  universityAr: string;
+  faculty: string;
+  facultyAr: string;
+  graduationYear: number;
+  isVerified: boolean;
+  verificationId: string;
+  bio: string;
+  bioAr: string;
+  email: string;
+  github?: string;
+  linkedin?: string;
+  location: string;
+  locationAr: string;
+  completeness: number;
+  completenessChecklist: CompletenessItem[];
+}
+
+export interface StudentTicket {
+  id: string;
+  eventId: string;
+  eventName: string;
+  eventNameAr: string;
+  eventDate: string;
+  eventTime: string;
+  eventLocation: string;
+  eventLocationAr: string;
+  hostClub: string;
+  hostClubAr: string;
+  hostSlug: string;
+  ticketNumber: string;
+  category: string;
+  categoryAr: string;
+  status: 'active' | 'checked_in' | 'past';
+}
+
+export interface StudentActivityMembership {
+  id: string;
+  activitySlug: string;
+  activityName: string;
+  activityNameAr: string;
+  role: string;
+  roleAr: string;
+  roleType: 'board' | 'officer' | 'lead' | 'member';
+  university: string;
+  universityAr: string;
+  period: string;
+  periodAr: string;
+  hasStudioAccess: boolean;
+}
+
+export interface SavedOpportunity {
+  id: string;
+  type: 'recruitment' | 'event';
+  title: string;
+  titleAr: string;
+  organization: string;
+  organizationAr: string;
+  organizationSlug: string;
+  deadline: string;
+  daysRemaining: number;
+  link: string;
+  badgeText: string;
+  badgeTextAr: string;
+}
+
+export interface VerifiedTimelineItem {
+  id: string;
+  type: 'leadership' | 'checked_in_event' | 'studio_task' | 'session_attended';
+  title: string;
+  titleAr: string;
+  activitySlug: string;
+  activityName: string;
+  activityNameAr: string;
+  date: string;
+  verificationId: string;
+  verifiedBy: string;
+  verifiedByAr: string;
+  description: string;
+  descriptionAr: string;
+  associatedSkills: string[];
+}
+
+export interface SkillEvidenceItem {
+  title: string;
+  titleAr: string;
+  activityName: string;
+  activityNameAr: string;
+  date: string;
+}
+
+export interface SkillWithEvidence {
+  id: string;
+  name: string;
+  status: 'accepted' | 'pending_suggestion' | 'rejected';
+  evidenceCount: number;
+  evidenceList: SkillEvidenceItem[];
+}
+
+export interface VerifiedCertificate {
+  id: string;
+  title: string;
+  titleAr: string;
+  issuer: string;
+  issuerAr: string;
+  issuerSlug: string;
+  credentialId: string;
+  issueDate: string;
+  gradeOrRole?: string;
+  gradeOrRoleAr?: string;
+  signatureAuthority: string;
+  signatureAuthorityAr: string;
+}
+
+export const DEFAULT_STUDENT_PROFILE: StudentProfile = {
+  handle: 'nour-el-din',
+  name: 'Nour El-Din Mahmoud',
+  nameAr: 'نور الدين محمود',
+  avatarUrl: '',
+  headline: 'Computer Engineering Senior & Technical Lead',
+  headlineAr: 'طالب بالسنة النهائية بهندسة الحاسبات وقائد تقني',
+  university: 'Cairo University',
+  universityAr: 'جامعة القاهرة',
+  faculty: 'Faculty of Engineering',
+  facultyAr: 'كلية الهندسة',
+  graduationYear: 2027,
+  isVerified: true,
+  verificationId: 'MHW-STU-2024-88412',
+  bio: 'Passionate about distributed systems, university student empowerment, and architecting reliable digital infrastructure for collegiate societies in Egypt and MENA.',
+  bioAr: 'مهتم بالنظم البرمجية الموزعة، وتمكين المجتمعات الطلابية، وبناء البنى الرقمية الموثوقة للأنشطة والاتحادات الطلابية في مصر والعالم العربي.',
+  email: 'nour.mahmoud@eng.cu.edu.eg',
+  github: 'https://github.com/nourmahmoud',
+  linkedin: 'https://linkedin.com/in/nourmahmoud',
+  location: 'Giza, Egypt',
+  locationAr: 'الجيزة، مصر',
+  completeness: 82,
+  completenessChecklist: [
+    {
+      id: 'basic_info',
+      label: 'Personal details & faculty affiliation',
+      labelAr: 'البيانات الشخصية والتبعية الأكاديمية',
+      completed: true,
+    },
+    {
+      id: 'email_verification',
+      label: 'University email domain verified',
+      labelAr: 'توثيق النطاق الجامعي الرسمي',
+      completed: true,
+    },
+    {
+      id: 'first_event',
+      label: 'First verified event check-in',
+      labelAr: 'أول حضور موثق لفعالية طلابية',
+      completed: true,
+    },
+    {
+      id: 'first_role',
+      label: 'Verified committee membership or role',
+      labelAr: 'توثيق عضوية أو دور قيادي معتمد',
+      completed: true,
+    },
+    {
+      id: 'skills_review',
+      label: 'Review and accept suggested skills',
+      labelAr: 'مراجعة المهارات المقترحة واعتمادها',
+      completed: false,
+    },
+    {
+      id: 'portfolio_links',
+      label: 'Connect professional portfolio and links',
+      labelAr: 'ربط روابط الأعمال ومعرض المشاريع',
+      completed: false,
+    },
+  ],
+};
+
+export const STUDENT_PROFILES: StudentProfile[] = [DEFAULT_STUDENT_PROFILE];
+
+export const STUDENT_TICKETS: StudentTicket[] = [
+  {
+    id: 'tkt-ai-881',
+    eventId: 'ai-hackathon-2026',
+    eventName: 'Inter-University AI Hackathon 2026',
+    eventNameAr: 'هاكاثون الذكاء الاصطناعي الجامعي 2026',
+    eventDate: '2026-11-20',
+    eventTime: '09:00 - 18:00',
+    eventLocation: 'Moataz Al Alfi Hall, New Cairo Campus',
+    eventLocationAr: 'قاعة معتز الألفي، حرم القاهرة الجديدة',
+    hostClub: 'GDG on Campus - AUC',
+    hostClubAr: 'مجتمع مطوري جوجل بالجامعة الأمريكية بالقاهرة',
+    hostSlug: 'gdg-auc',
+    ticketNumber: 'MHW-TKT-0941',
+    category: 'Hackathon Participant',
+    categoryAr: 'مشارك في الهاكاثون',
+    status: 'active',
+  },
+  {
+    id: 'tkt-ind-203',
+    eventId: 'industrial-summit-2026',
+    eventName: 'Annual Engineering & Industrial Summit',
+    eventNameAr: 'الملتقى الهندسي والصناعي السنوي',
+    eventDate: '2026-12-05',
+    eventTime: '10:00 - 16:30',
+    eventLocation: 'Main Conference Center, Faculty of Engineering',
+    eventLocationAr: 'مركز المؤتمرات الرئيسي، كلية الهندسة بجامعة القاهرة',
+    hostClub: 'IEEE Cairo University Student Branch',
+    hostClubAr: 'فرع معهد مهندسي الكهرباء والإلكترونيات بجامعة القاهرة',
+    hostSlug: 'ieee-cairo',
+    ticketNumber: 'MHW-TKT-1182',
+    category: 'Delegate Pass',
+    categoryAr: 'تصريح حضور للملتقى',
+    status: 'active',
+  },
+  {
+    id: 'tkt-sus-550',
+    eventId: 'sustainable-enterprise-expo',
+    eventName: 'Sustainable Social Enterprise Expo',
+    eventNameAr: 'معرض المبادرات المجتمعية المستدامة',
+    eventDate: '2026-10-15',
+    eventTime: '11:00 - 17:00',
+    eventLocation: 'Faculty of Commerce Grand Hall, Abbassia',
+    eventLocationAr: 'القاعة الكبرى بكلية التجارة، العباسية',
+    hostClub: 'Enactus Ain Shams University',
+    hostClubAr: 'إناكتس جامعة عين شمس',
+    hostSlug: 'enactus-ainshams',
+    ticketNumber: 'MHW-TKT-0419',
+    category: 'Attended',
+    categoryAr: 'تم الحضور',
+    status: 'checked_in',
+  },
+];
+
+export const STUDENT_ACTIVITIES: StudentActivityMembership[] = [
+  {
+    id: 'act-ieee',
+    activitySlug: 'ieee-cairo',
+    activityName: 'IEEE Cairo University Student Branch',
+    activityNameAr: 'فرع معهد مهندسي الكهرباء والإلكترونيات بجامعة القاهرة',
+    role: 'Technical Committee Lead',
+    roleAr: 'رئيس اللجنة التقنية',
+    roleType: 'lead',
+    university: 'Cairo University',
+    universityAr: 'جامعة القاهرة',
+    period: '2025 - Present',
+    periodAr: '2025 - حتى الآن',
+    hasStudioAccess: true,
+  },
+  {
+    id: 'act-gdg',
+    activitySlug: 'gdg-auc',
+    activityName: 'GDG on Campus - AUC',
+    activityNameAr: 'مجتمع مطوري جوجل بالجامعة الأمريكية بالقاهرة',
+    role: 'Active Core Team Member',
+    roleAr: 'عضو الفريق التقني الأساسي',
+    roleType: 'member',
+    university: 'The American University in Cairo',
+    universityAr: 'الجامعة الأمريكية بالقاهرة',
+    period: '2024 - Present',
+    periodAr: '2024 - حتى الآن',
+    hasStudioAccess: false,
+  },
+];
+
+export const SAVED_OPPORTUNITIES: SavedOpportunity[] = [
+  {
+    id: 'op-1',
+    type: 'recruitment',
+    title: 'Frontend Engineering Fellow',
+    titleAr: 'زميل هندسة الواجهات الأمامية',
+    organization: 'IEEE Cairo University Student Branch',
+    organizationAr: 'فرع IEEE بجامعة القاهرة',
+    organizationSlug: 'ieee-cairo',
+    deadline: '2026-11-25',
+    daysRemaining: 4,
+    link: '/a/ieee-cairo',
+    badgeText: 'Recruitment',
+    badgeTextAr: 'فرصة انضمام',
+  },
+  {
+    id: 'op-2',
+    type: 'event',
+    title: 'Formula Student Track Trials',
+    titleAr: 'تجارب مضمار سيارات فورمولا الطلاب',
+    organization: 'Alexandria University Racing Team',
+    organizationAr: 'فريق سباقات جامعة الإسكندرية',
+    organizationSlug: 'racing-alex',
+    deadline: '2026-12-01',
+    daysRemaining: 10,
+    link: '/e/racing-trials',
+    badgeText: 'Event',
+    badgeTextAr: 'فعالية',
+  },
+  {
+    id: 'op-3',
+    type: 'recruitment',
+    title: 'Social Impact Project Lead',
+    titleAr: 'قائد مسار الأثر المجتمعي',
+    organization: 'Enactus Ain Shams University',
+    organizationAr: 'إناكتس جامعة عين شمس',
+    organizationSlug: 'enactus-ainshams',
+    deadline: '2026-12-10',
+    daysRemaining: 19,
+    link: '/a/enactus-ainshams',
+    badgeText: 'Recruitment',
+    badgeTextAr: 'فرصة انضمام',
+  },
+];
+
+export const VERIFIED_TIMELINE_ITEMS: VerifiedTimelineItem[] = [
+  {
+    id: 'timeline-1',
+    type: 'leadership',
+    title: 'Technical Committee Lead',
+    titleAr: 'رئيس اللجنة التقنية',
+    activitySlug: 'ieee-cairo',
+    activityName: 'IEEE Cairo University Student Branch',
+    activityNameAr: 'فرع معهد مهندسي الكهرباء والإلكترونيات بجامعة القاهرة',
+    date: '2025 - Present',
+    verificationId: 'ACCR-CU-2025-0104',
+    verifiedBy: 'Cairo University Student Branch Board & Faculty Advisor',
+    verifiedByAr: 'الهيئة الإدارية للفرع ورائد الجمعية بكلية الهندسة',
+    description: 'Led technical curriculum development, architected official internal portals, and mentored 45 student engineers across web, mobile, and embedded tracks.',
+    descriptionAr: 'الإشراف على المسارات التقنية، وبناء المنصات الرقمية الداخلية للفرع، وتدريب 45 طالباً في هندسة الويب والأنظمة المدمجة.',
+    associatedSkills: ['Team Leadership', 'Next.js', 'System Architecture', 'Mentorship'],
+  },
+  {
+    id: 'timeline-2',
+    type: 'studio_task',
+    title: 'Delivered Collegiate Registration Service',
+    titleAr: 'إنجاز بوابة التسجيل الموحدة للمؤتمرات',
+    activitySlug: 'ieee-cairo',
+    activityName: 'IEEE Cairo University Student Branch',
+    activityNameAr: 'فرع معهد مهندسي الكهرباء والإلكترونيات بجامعة القاهرة',
+    date: 'August 2025',
+    verificationId: 'TASK-CU-2025-088',
+    verifiedBy: 'Vice President of Operations',
+    verifiedByAr: 'نائب الرئيس لشؤون العمليات',
+    description: 'Implemented high-concurrency ticket validation pipeline handling 1,200 concurrent student scans during annual summit.',
+    descriptionAr: 'تطوير وتشغيل نظام فحص تذاكر المؤتمر عالي الاعتمادية بقدرة استيعابية بلغت 1200 طالب.',
+    associatedSkills: ['TypeScript', 'API Integration', 'Idempotency'],
+  },
+  {
+    id: 'timeline-3',
+    type: 'checked_in_event',
+    title: 'Inter-University AI Hackathon Finalist',
+    titleAr: 'المشاركة المتأهلة في هاكاثون الذكاء الاصطناعي الجامعي',
+    activitySlug: 'gdg-auc',
+    activityName: 'GDG on Campus - AUC',
+    activityNameAr: 'مجتمع مطوري جوجل بالجامعة الأمريكية بالقاهرة',
+    date: 'November 2025',
+    verificationId: 'CHECKIN-AUC-2025-992',
+    verifiedBy: 'AUC Dean of Student Affairs & Chapter Lead',
+    verifiedByAr: 'عمادة شؤون الطلاب وقائد الفرع الطلابي',
+    description: 'Built bilingual speech-to-text accessibility extension for Egyptian Arabic university lectures in 48-hour sprint.',
+    descriptionAr: 'تطوير أداة مساعدة نطق ذكية للمحاضرات الجامعية بالعامية المصرية والفصحى خلال 48 ساعة.',
+    associatedSkills: ['Python', 'Applied Machine Learning', 'Rapid Prototyping'],
+  },
+  {
+    id: 'timeline-4',
+    type: 'session_attended',
+    title: 'Microservices & Enterprise Reliability Workshop',
+    titleAr: 'ورشة عمل البنى البرمجية الموزعة وموثوقية النظم',
+    activitySlug: 'ieee-cairo',
+    activityName: 'IEEE Cairo University Student Branch',
+    activityNameAr: 'فرع معهد مهندسي الكهرباء والإلكترونيات بجامعة القاهرة',
+    date: 'February 2025',
+    verificationId: 'ATTEND-CU-2025-021',
+    verifiedBy: 'IEEE Computer Society Chapter Chair',
+    verifiedByAr: 'رئيس جمعية الحاسبات بفرع IEEE',
+    description: 'Completed 18 instructional hours on event-driven architectures, observability, and distributed database consistency.',
+    descriptionAr: 'إتمام 18 ساعة تدريبية مكثفة في هندسة البرمجيات الموزعة والاعتمادية ومراقبة النظم.',
+    associatedSkills: ['Distributed Systems', 'Observability'],
+  },
+];
+
+export const STUDENT_SKILLS: SkillWithEvidence[] = [
+  {
+    id: 'sk-1',
+    name: 'Next.js & React',
+    status: 'accepted',
+    evidenceCount: 2,
+    evidenceList: [
+      {
+        title: 'Technical Committee Lead',
+        titleAr: 'رئيس اللجنة التقنية',
+        activityName: 'IEEE Cairo University',
+        activityNameAr: 'IEEE جامعة القاهرة',
+        date: '2025',
+      },
+      {
+        title: 'Delivered Collegiate Registration Service',
+        titleAr: 'إنجاز بوابة التسجيل الموحدة للمؤتمرات',
+        activityName: 'IEEE Cairo University',
+        activityNameAr: 'IEEE جامعة القاهرة',
+        date: '2025',
+      },
+    ],
+  },
+  {
+    id: 'sk-2',
+    name: 'TypeScript & Node.js',
+    status: 'accepted',
+    evidenceCount: 2,
+    evidenceList: [
+      {
+        title: 'Delivered Collegiate Registration Service',
+        titleAr: 'إنجاز بوابة التسجيل الموحدة للمؤتمرات',
+        activityName: 'IEEE Cairo University',
+        activityNameAr: 'IEEE جامعة القاهرة',
+        date: '2025',
+      },
+    ],
+  },
+  {
+    id: 'sk-3',
+    name: 'Team Leadership & Mentorship',
+    status: 'accepted',
+    evidenceCount: 3,
+    evidenceList: [
+      {
+        title: 'Technical Committee Lead',
+        titleAr: 'رئيس اللجنة التقنية',
+        activityName: 'IEEE Cairo University',
+        activityNameAr: 'IEEE جامعة القاهرة',
+        date: '2025',
+      },
+    ],
+  },
+  {
+    id: 'sk-4',
+    name: 'Event Operations & Access Control',
+    status: 'accepted',
+    evidenceCount: 2,
+    evidenceList: [
+      {
+        title: 'Delivered Collegiate Registration Service',
+        titleAr: 'إنجاز بوابة التسجيل الموحدة للمؤتمرات',
+        activityName: 'IEEE Cairo University',
+        activityNameAr: 'IEEE جامعة القاهرة',
+        date: '2025',
+      },
+    ],
+  },
+  {
+    id: 'sk-5',
+    name: 'Distributed Systems & Observability',
+    status: 'pending_suggestion',
+    evidenceCount: 1,
+    evidenceList: [
+      {
+        title: 'Microservices & Enterprise Reliability Workshop',
+        titleAr: 'ورشة عمل البنى البرمجية الموزعة وموثوقية النظم',
+        activityName: 'IEEE Cairo University',
+        activityNameAr: 'IEEE جامعة القاهرة',
+        date: '2025',
+      },
+    ],
+  },
+  {
+    id: 'sk-6',
+    name: 'Applied Machine Learning',
+    status: 'pending_suggestion',
+    evidenceCount: 1,
+    evidenceList: [
+      {
+        title: 'Inter-University AI Hackathon Finalist',
+        titleAr: 'المشاركة المتأهلة في هاكاثون الذكاء الاصطناعي الجامعي',
+        activityName: 'GDG on Campus - AUC',
+        activityNameAr: 'GDG الجامعة الأمريكية',
+        date: '2025',
+      },
+    ],
+  },
+];
+
+export const VERIFIED_CERTIFICATES: VerifiedCertificate[] = [
+  {
+    id: 'cert-1',
+    title: 'Leadership & Technical Directorship Accreditation',
+    titleAr: 'اعتماد القيادة والإدارة التقنية للأنشطة الطلابية',
+    issuer: 'IEEE Cairo University Student Branch',
+    issuerAr: 'فرع معهد مهندسي الكهرباء والإلكترونيات بجامعة القاهرة',
+    issuerSlug: 'ieee-cairo',
+    credentialId: 'CERT-CU-2025-LDR-049',
+    issueDate: '2025-09-30',
+    gradeOrRole: 'Distinction with Honors',
+    gradeOrRoleAr: 'مرتبة شرف للقيادة المتميزة',
+    signatureAuthority: 'Dr. Faculty Counselor & Branch Chair',
+    signatureAuthorityAr: 'رائد الفرع الطلابي ورئيس مجلس الإدارة',
+  },
+  {
+    id: 'cert-2',
+    title: 'Collegiate Hackathon Excellence Award',
+    titleAr: 'شهادة التميز في هاكاثون الجامعات المصرية',
+    issuer: 'GDG on Campus - AUC',
+    issuerAr: 'مجتمع مطوري جوجل بالجامعة الأمريكية بالقاهرة',
+    issuerSlug: 'gdg-auc',
+    credentialId: 'CERT-AUC-2025-HCK-118',
+    issueDate: '2025-11-22',
+    gradeOrRole: 'Top 3 Finalist',
+    gradeOrRoleAr: 'المركز الثالث على مستوى الجامعات',
+    signatureAuthority: 'AUC Dean of Student Affairs & Chapter Lead',
+    signatureAuthorityAr: 'عمادة شؤون الطلاب وقائد الفرع الطلابي',
+  },
+];
+
+export function getStudentProfileByHandle(handle: string): StudentProfile | undefined {
+  return STUDENT_PROFILES.find((p) => p.handle === handle) || (handle === 'nour-el-din' ? DEFAULT_STUDENT_PROFILE : undefined);
+}
+
+export function getStudentTickets(): StudentTicket[] {
+  return STUDENT_TICKETS;
+}
+
+export function getStudentActivities(): StudentActivityMembership[] {
+  return STUDENT_ACTIVITIES;
+}
+
+export function getStudentSavedOpportunities(): SavedOpportunity[] {
+  return SAVED_OPPORTUNITIES;
+}
+
+export function getStudentTimeline(): VerifiedTimelineItem[] {
+  return VERIFIED_TIMELINE_ITEMS;
+}
+
+export function getStudentSkills(): SkillWithEvidence[] {
+  return STUDENT_SKILLS;
+}
+
+export function getStudentCertificates(): VerifiedCertificate[] {
+  return VERIFIED_CERTIFICATES;
+}
+

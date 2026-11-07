@@ -149,3 +149,26 @@ table,
   background-color: var(--primary);
   color: var(--primary-fg);
 }
+
+/* Clean Print Media Rules for ATS CV and Certificates */
+@media print {
+  header,
+  footer,
+  nav,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background-color: var(--surface) !important;
+    color: var(--ink) !important;
+  }
+
+  #mehwar-ats-cv {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}
