@@ -2,12 +2,23 @@
 
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/routing';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ArrowUpRight, ShieldCheck, Building2, Calendar, Users, GraduationCap } from 'lucide-react';
+import { MapGlimpseCard } from './map-glimpse-card';
+import {
+  Compass,
+  LayoutDashboard,
+  ShieldCheck,
+  Building2,
+  Calendar,
+  Users,
+  GraduationCap,
+} from 'lucide-react';
 
 export function HeroSection() {
   const t = useTranslations('hero');
+  const tLanding = useTranslations('landing');
 
   const stats = [
     {
@@ -33,8 +44,8 @@ export function HeroSection() {
   ];
 
   return (
-    <section className="relative space-y-12 pt-4 pb-8">
-      {/* Hero Headline Box */}
+    <section className="relative space-y-12 pt-6 pb-8">
+      {/* Hero Headline Box with Bilingual Wordmark & Tagline */}
       <div className="max-w-4xl mx-auto text-center space-y-6">
         <div className="inline-flex items-center gap-2">
           <Badge variant="verified" className="ps-3 pe-3 py-1 text-xs">
@@ -43,28 +54,49 @@ export function HeroSection() {
           </Badge>
         </div>
 
-        <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink leading-[1.15]">
-          {t('title')}
+        {/* Typographic Hero Wordmark: mehwar (Fraunces 600) + محور (Reem Kufi 600) */}
+        <div className="flex items-center justify-center gap-3 select-none">
+          <span className="font-[family-name:var(--font-fraunces)] text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-ink">
+            mehwar
+          </span>
+          <span className="text-line text-3xl font-light select-none">/</span>
+          <span className="font-[family-name:var(--font-reem-kufi)] text-4xl sm:text-5xl md:text-6xl font-semibold text-ink">
+            محور
+          </span>
+        </div>
+
+        {/* Exact Tagline */}
+        <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-ink leading-[1.2]">
+          {tLanding('tagline')}
         </h1>
 
         <p className="text-base sm:text-lg text-ink-soft max-w-2xl mx-auto leading-relaxed">
           {t('subtitle')}
         </p>
 
-        {/* Call to Actions */}
+        {/* Primary Call to Actions: "Explore the city" (/map) & "Bring your activity" (/studio) */}
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Button variant="default" size="lg" className="h-11 ps-6 pe-6">
-            <span>{t('ctaExplore')}</span>
-            <ArrowUpRight className="size-4 stroke-[1.5]" />
+          <Button asChild variant="default" size="lg" className="h-12 ps-6 pe-6 gap-2">
+            <Link href="/map">
+              <Compass className="size-4" strokeWidth={1.5} />
+              <span>{tLanding('ctaMap')}</span>
+            </Link>
           </Button>
-          <Button variant="outline" size="lg" className="h-11 ps-6 pe-6">
-            <span>{t('ctaStudio')}</span>
+
+          <Button asChild variant="outline" size="lg" className="h-12 ps-6 pe-6 gap-2">
+            <Link href="/studio">
+              <LayoutDashboard className="size-4" strokeWidth={1.5} />
+              <span>{tLanding('ctaStudio')}</span>
+            </Link>
           </Button>
         </div>
       </div>
 
-      {/* KPI Stats Grid (Linear / Stripe style) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-6">
+      {/* Map Glimpse Preview Card */}
+      <MapGlimpseCard />
+
+      {/* KPI Stats Grid */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-4">
         {stats.map((stat, idx) => {
           const Icon = stat.icon;
           return (

@@ -19,11 +19,8 @@ export function Header() {
   const nextLocale = locale === 'ar' ? 'en' : 'ar';
 
   const navLinks = [
-    { href: '/#explore', label: tNav('explore') },
-    { href: '/#organizations', label: tNav('organizations') },
-    { href: '/#events', label: tNav('events') },
-    { href: '/#opportunities', label: tNav('opportunities') },
-    { href: '/#universities', label: tNav('universities') },
+    { href: '/explore', label: tNav('explore') },
+    { href: '/map', label: tNav('map') },
     { href: '/studio', label: tNav('studio') },
   ];
 
@@ -43,13 +40,13 @@ export function Header() {
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1">
             {navLinks.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className="ps-3 pe-3 py-1.5 text-sm font-medium text-ink-soft hover:text-ink hover:bg-ivory rounded-[8px] transition-colors duration-150"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
@@ -102,11 +99,11 @@ export function Header() {
 
           {/* Auth Action */}
           <div className="hidden sm:flex items-center gap-2">
-            <Button variant="ghost" size="sm" className="hidden xl:inline-flex">
-              {tNav('signIn')}
+            <Button asChild variant="ghost" size="sm" className="hidden xl:inline-flex">
+              <Link href="/sign-in">{tNav('signIn')}</Link>
             </Button>
-            <Button variant="default" size="sm">
-              {tNav('getStarted')}
+            <Button asChild variant="default" size="sm">
+              <Link href="/onboarding">{tNav('getStarted')}</Link>
             </Button>
           </div>
 

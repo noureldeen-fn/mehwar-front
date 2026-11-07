@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/routing';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -24,6 +25,7 @@ export function EventsSection() {
   const events = [
     {
       id: '1',
+      slug: 'ai-hackathon-2026',
       name: t('event1Name'),
       host: t('event1Host'),
       university: t('event1Uni'),
@@ -34,6 +36,7 @@ export function EventsSection() {
     },
     {
       id: '2',
+      slug: 'industrial-summit-2026',
       name: t('event2Name'),
       host: t('event2Host'),
       university: t('event2Uni'),
@@ -44,6 +47,7 @@ export function EventsSection() {
     },
     {
       id: '3',
+      slug: 'sustainable-enterprise-expo',
       name: t('event3Name'),
       host: t('event3Host'),
       university: t('event3Uni'),
@@ -54,6 +58,7 @@ export function EventsSection() {
     },
     {
       id: '4',
+      slug: 'formula-student-trials',
       name: t('event4Name'),
       host: t('event4Host'),
       university: t('event4Uni'),
@@ -64,6 +69,7 @@ export function EventsSection() {
     },
     {
       id: '5',
+      slug: 'industrial-summit-2026',
       name: t('event5Name'),
       host: t('event5Host'),
       university: t('event5Uni'),
@@ -181,13 +187,16 @@ export function EventsSection() {
                 </TableCell>
                 <TableCell className="text-end">
                   <Button
+                    asChild
                     variant={event.status === 'open' ? 'default' : 'outline'}
                     size="sm"
                     className="h-8 text-xs ps-3 pe-3"
                   >
-                    {event.status === 'open'
-                      ? t('actionRegister')
-                      : t('actionDetails')}
+                    <Link href={`/e/${event.slug}`}>
+                      {event.status === 'open'
+                        ? t('actionRegister')
+                        : t('actionDetails')}
+                    </Link>
                   </Button>
                 </TableCell>
               </TableRow>

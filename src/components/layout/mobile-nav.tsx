@@ -22,12 +22,11 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
   const nextLocale = locale === 'ar' ? 'en' : 'ar';
 
   const navItems = [
-    { href: '/#explore', label: tNav('explore') },
-    { href: '/#organizations', label: tNav('organizations') },
-    { href: '/#events', label: tNav('events') },
-    { href: '/#opportunities', label: tNav('opportunities') },
-    { href: '/#universities', label: tNav('universities') },
+    { href: '/explore', label: tNav('explore') },
+    { href: '/map', label: tNav('map') },
     { href: '/studio', label: tNav('studio') },
+    { href: '/sign-in', label: tNav('signIn') },
+    { href: '/onboarding', label: tNav('getStarted') },
   ];
 
   if (!isOpen) return null;

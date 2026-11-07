@@ -31,17 +31,17 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-sm text-ink-soft">
               <li>
-                <Link href="/#explore" className="hover:text-ink transition-colors duration-150">
+                <Link href="/explore" className="hover:text-ink transition-colors duration-150">
                   {t('colPlatformLinks.explore')}
                 </Link>
               </li>
               <li>
-                <Link href="/#organizations" className="hover:text-ink transition-colors duration-150">
+                <Link href="/map" className="hover:text-ink transition-colors duration-150">
                   {t('colPlatformLinks.directory')}
                 </Link>
               </li>
               <li>
-                <Link href="/#events" className="hover:text-ink transition-colors duration-150">
+                <Link href="/explore" className="hover:text-ink transition-colors duration-150">
                   {t('colPlatformLinks.calendar')}
                 </Link>
               </li>

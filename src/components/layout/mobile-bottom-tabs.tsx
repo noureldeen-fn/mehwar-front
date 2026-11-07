@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
-import { Home, Users, Calendar, LayoutDashboard } from 'lucide-react';
+import { Home, Compass, Calendar, LayoutDashboard } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function MobileBottomTabs() {
@@ -18,22 +18,22 @@ export function MobileBottomTabs() {
       isActive: pathname === '/' || pathname === '',
     },
     {
-      href: '/#organizations',
-      label: tNav('tabClubs'),
-      icon: Users,
-      isActive: pathname.includes('organizations'),
+      href: '/map',
+      label: tNav('map'),
+      icon: Compass,
+      isActive: pathname.startsWith('/map'),
     },
     {
-      href: '/#events',
-      label: tNav('tabEvents'),
+      href: '/explore',
+      label: tNav('explore'),
       icon: Calendar,
-      isActive: pathname.includes('events'),
+      isActive: pathname.startsWith('/explore'),
     },
     {
       href: '/studio',
       label: tNav('tabStudio'),
       icon: LayoutDashboard,
-      isActive: pathname.includes('studio'),
+      isActive: pathname.startsWith('/studio'),
     },
   ];
 

@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/routing';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -13,6 +14,7 @@ export function OrgsSection() {
 
   const organizations = [
     {
+      slug: 'ieee-cairo',
       name: t('org1Name'),
       university: t('org1Uni'),
       category: t('org1Category'),
@@ -20,6 +22,7 @@ export function OrgsSection() {
       members: t('org1Members'),
     },
     {
+      slug: 'enactus-ainshams',
       name: t('org2Name'),
       university: t('org2Uni'),
       category: t('org2Category'),
@@ -27,6 +30,7 @@ export function OrgsSection() {
       members: t('org2Members'),
     },
     {
+      slug: 'gdg-auc',
       name: t('org3Name'),
       university: t('org3Uni'),
       category: t('org3Category'),
@@ -34,6 +38,7 @@ export function OrgsSection() {
       members: t('org3Members'),
     },
     {
+      slug: 'racing-alex',
       name: t('org4Name'),
       university: t('org4Uni'),
       category: t('org4Category'),
@@ -57,9 +62,11 @@ export function OrgsSection() {
             {t('sectionSubtitle')}
           </p>
         </div>
-        <Button variant="outline" size="sm" className="self-start sm:self-end">
-          <span>{t('viewDirectory')}</span>
-          <ArrowUpRight className="size-3.5 stroke-[1.5]" />
+        <Button asChild variant="outline" size="sm" className="self-start sm:self-end">
+          <Link href="/explore">
+            <span>{t('viewDirectory')}</span>
+            <ArrowUpRight className="size-3.5 stroke-[1.5]" />
+          </Link>
         </Button>
       </div>
 
@@ -102,8 +109,10 @@ export function OrgsSection() {
                 <span className="font-medium text-ink">{org.members}</span>
                 <span>{t('members')}</span>
               </div>
-              <Button variant="ghost" size="sm" className="h-7 text-xs ps-2 pe-2">
-                {tCommon('viewProfile')}
+              <Button asChild variant="ghost" size="sm" className="h-7 text-xs ps-2 pe-2">
+                <Link href={`/a/${org.slug}`}>
+                  {tCommon('viewProfile')}
+                </Link>
               </Button>
             </CardFooter>
           </Card>
