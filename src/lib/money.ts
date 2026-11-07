@@ -27,7 +27,7 @@ export interface MoneyFormatOptions {
  */
 export function formatEGP(
   amountMinor: MinorUnits,
-  locale: 'ar' | 'en' = 'ar',
+  locale: 'ar' | 'en' | string = 'ar',
   options: MoneyFormatOptions = {}
 ): string {
   if (!Number.isFinite(amountMinor)) {
@@ -123,6 +123,11 @@ export function parseEGPToMinor(input: string | number): MinorUnits {
   const totalMinor = parsedPounds * 100 + parsedPiastres;
   return isNegative ? -totalMinor : totalMinor;
 }
+
+/**
+ * Alias for parseEGPToMinor (1 EGP = 100 piastres / qirsh).
+ */
+export const parseEGPToPiastres = parseEGPToMinor;
 
 /**
  * Adds integer minor units safely.

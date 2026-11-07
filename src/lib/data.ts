@@ -1308,3 +1308,500 @@ export function getStudentCertificates(): VerifiedCertificate[] {
   return VERIFIED_CERTIFICATES;
 }
 
+export interface StudioMember {
+  id: string;
+  name: string;
+  nameAr: string;
+  studentId: string;
+  role: 'President' | 'Vice-Chair' | 'Treasurer' | 'HR Director' | 'Track Head' | 'Member';
+  roleAr: string;
+  track: string;
+  trackAr: string;
+  joined: string;
+  status: 'active' | 'suspended' | 'alumni';
+  attendanceRate: number | null; // null displays "No data"
+  tasksCompleted: number | null;
+  performanceIndex: number | null;
+}
+
+export interface StudioSession {
+  id: string;
+  topic: string;
+  topicAr: string;
+  track: string;
+  trackAr: string;
+  date: string;
+  time: string;
+  venue: string;
+  expectedAttendees: number;
+  presentCount: number;
+  lateCount: number;
+  absentCount: number;
+  status: 'scheduled' | 'live' | 'completed';
+  qrPayload: string;
+}
+
+export interface StudioTask {
+  id: string;
+  title: string;
+  titleAr: string;
+  track: string;
+  trackAr: string;
+  status: 'backlog' | 'in_progress' | 'review' | 'done';
+  priority: 'high' | 'medium' | 'low';
+  assigneeName: string;
+  dueDate: string;
+  isOverdue: boolean;
+}
+
+export interface StudioApplicant {
+  id: string;
+  name: string;
+  faculty: string;
+  university: string;
+  trackApplied: string;
+  stage: 'applied' | 'interview' | 'accepted' | 'rejected';
+  score: number;
+  evaluationNotes: string;
+}
+
+export interface StudioPocket {
+  id: string;
+  name: string;
+  nameAr: string;
+  receivedMinor: number;
+  committedMinor: number;
+  spentMinor: number;
+}
+
+export interface StudioLedgerEntry {
+  id: string;
+  groupId: string;
+  timestamp: string; // Africa/Cairo format
+  pocketId: string;
+  entryType: 'debit' | 'credit';
+  amountMinor: number;
+  description: string;
+  descriptionAr: string;
+  status: 'posted' | 'reversed';
+  reversalOfId?: string;
+}
+
+export interface StudioExpenseRequest {
+  id: string;
+  title: string;
+  titleAr: string;
+  amountMinor: number;
+  requesterId: string;
+  requesterName: string;
+  pocketId: string;
+  category: string;
+  currentStep: 'draft' | 'submitted' | 'track_head' | 'treasurer' | 'paid';
+  requiresDualApproval: boolean;
+  trackHeadApproved: boolean;
+  treasurerApproved: boolean;
+  receiptUrl?: string;
+}
+
+export interface AdminVerificationItem {
+  id: string;
+  activitySlug: string;
+  activityName: string;
+  activityNameAr: string;
+  universityName: string;
+  accreditationRef: string;
+  applicantPresident: string;
+  status: 'pending' | 'approved' | 'rejected';
+  appliedDate: string;
+}
+
+export const STUDIO_MEMBERS: StudioMember[] = [
+  {
+    id: 'mem-1',
+    name: 'Karim Khaled Abdelrahman',
+    nameAr: 'كريم خالد عبد الرحمن',
+    studentId: '20220194',
+    role: 'President',
+    roleAr: 'رئيس النشاط',
+    track: 'Executive Board',
+    trackAr: 'الهيئة العليا',
+    joined: '2023-09-15',
+    status: 'active',
+    attendanceRate: 0.96,
+    tasksCompleted: 24,
+    performanceIndex: 0.95,
+  },
+  {
+    id: 'mem-2',
+    name: 'Nour El-Din Mahmoud',
+    nameAr: 'نور الدين محمود',
+    studentId: '20230881',
+    role: 'Track Head',
+    roleAr: 'مسؤول مسار',
+    track: 'Web & Systems Track',
+    trackAr: 'مسار الويب والنظم',
+    joined: '2024-02-01',
+    status: 'active',
+    attendanceRate: 0.94,
+    tasksCompleted: 19,
+    performanceIndex: 0.92,
+  },
+  {
+    id: 'mem-3',
+    name: 'Salma Tarek El-Mahdy',
+    nameAr: 'سلمى طارق المهدي',
+    studentId: '20231142',
+    role: 'Treasurer',
+    roleAr: 'أمين الصندوق',
+    track: 'Finance & Treasury',
+    trackAr: 'المالية والموازنة',
+    joined: '2023-10-01',
+    status: 'active',
+    attendanceRate: 0.91,
+    tasksCompleted: 16,
+    performanceIndex: 0.90,
+  },
+  {
+    id: 'mem-4',
+    name: 'Youssef Ahmed El-Deeb',
+    nameAr: 'يوسف أحمد الديب',
+    studentId: '20241005',
+    role: 'Track Head',
+    roleAr: 'مسؤول مسار',
+    track: 'Logistics & Venue Operations',
+    trackAr: 'الميدان واللوجستيات',
+    joined: '2024-03-10',
+    status: 'active',
+    attendanceRate: 0.88,
+    tasksCompleted: 14,
+    performanceIndex: 0.86,
+  },
+  {
+    id: 'mem-5',
+    name: 'Mariam Sherif El-Shazly',
+    nameAr: 'مريم شريف الشاذلي',
+    studentId: '20241299',
+    role: 'Member',
+    roleAr: 'عضو نشط',
+    track: 'Web & Systems Track',
+    trackAr: 'مسار الويب والنظم',
+    joined: '2025-02-15',
+    status: 'active',
+    attendanceRate: 0.85,
+    tasksCompleted: 8,
+    performanceIndex: 0.84,
+  },
+  {
+    id: 'mem-6',
+    name: 'Omar Hesham El-Banna',
+    nameAr: 'عمر هشام البنا',
+    studentId: '20250012',
+    role: 'Member',
+    roleAr: 'عضو جديد',
+    track: 'Web & Systems Track',
+    trackAr: 'مسار الويب والنظم',
+    joined: '2026-11-01',
+    status: 'active',
+    attendanceRate: null, // Zero recorded activity -> must display "No data"
+    tasksCompleted: null,
+    performanceIndex: null,
+  },
+];
+
+export const STUDIO_SESSIONS: StudioSession[] = [
+  {
+    id: 'ses-1',
+    topic: 'Distributed Systems & High-Concurrency APIs',
+    topicAr: 'النظم البرمجية الموزعة والواجهات البرمجية المتزامنة',
+    track: 'Web & Systems Track',
+    trackAr: 'مسار الويب والنظم',
+    date: '2026-11-12',
+    time: '14:00 - 16:30',
+    venue: 'Hall 3101, Faculty of Engineering',
+    expectedAttendees: 45,
+    presentCount: 38,
+    lateCount: 4,
+    absentCount: 3,
+    status: 'scheduled',
+    qrPayload: 'https://mehwar.edu/attend/ses-1-live-auth',
+  },
+  {
+    id: 'ses-2',
+    topic: 'Venue Logistics & Floor Safety Drill',
+    topicAr: 'لوجستيات القاعات وخطة السلامة الميدانية للمؤتمرات',
+    track: 'Logistics & Venue Operations',
+    trackAr: 'الميدان واللوجستيات',
+    date: '2026-11-15',
+    time: '11:00 - 13:00',
+    venue: 'Conference Center B, Campus Grounds',
+    expectedAttendees: 30,
+    presentCount: 27,
+    lateCount: 2,
+    absentCount: 1,
+    status: 'scheduled',
+    qrPayload: 'https://mehwar.edu/attend/ses-2-live-auth',
+  },
+];
+
+export const STUDIO_TASKS: StudioTask[] = [
+  {
+    id: 'task-1',
+    title: 'Finalize QR Scanner Hardware & Audio Cues',
+    titleAr: 'تجهيز أجهزة فحص التذاكر والإشارات الصوتية',
+    track: 'Web & Systems Track',
+    trackAr: 'مسار الويب والنظم',
+    status: 'in_progress',
+    priority: 'high',
+    assigneeName: 'Nour El-Din Mahmoud',
+    dueDate: '2026-11-10',
+    isOverdue: false,
+  },
+  {
+    id: 'task-2',
+    title: 'Submit Engineering Dean Hall Reservation',
+    titleAr: 'تقديم خطاب حجز القاعة الكبرى لعمادة الكلية',
+    track: 'Logistics & Venue Operations',
+    trackAr: 'الميدان واللوجستيات',
+    status: 'backlog',
+    priority: 'high',
+    assigneeName: 'Youssef Ahmed El-Deeb',
+    dueDate: '2026-11-06',
+    isOverdue: true, // Urgent overdue task
+  },
+  {
+    id: 'task-3',
+    title: 'Review Midterm Expense Invoices & Receipts',
+    titleAr: 'مراجعة فواتير وإيصالات المشتريات النصف سنوية',
+    track: 'Finance & Treasury',
+    trackAr: 'المالية والموازنة',
+    status: 'review',
+    priority: 'medium',
+    assigneeName: 'Salma Tarek El-Mahdy',
+    dueDate: '2026-11-14',
+    isOverdue: false,
+  },
+  {
+    id: 'task-4',
+    title: 'Publish Annual Technical Track Curriculum',
+    titleAr: 'نشر المنهج التدريبي لمسار هندسة البرمجيات',
+    track: 'Web & Systems Track',
+    trackAr: 'مسار الويب والنظم',
+    status: 'done',
+    priority: 'medium',
+    assigneeName: 'Mariam Sherif El-Shazly',
+    dueDate: '2026-10-28',
+    isOverdue: false,
+  },
+];
+
+export const STUDIO_POCKETS: StudioPocket[] = [
+  {
+    id: 'pocket-gen',
+    name: 'General Operating Pocket',
+    nameAr: 'جيب العمليات العامة',
+    receivedMinor: 15000000, // 150,000.00 EGP
+    committedMinor: 3200000, // 32,000.00 EGP (Approved)
+    spentMinor: 4800000,     // 48,000.00 EGP (Paid)
+    // Available = 150,000 - 48,000 - 32,000 = 70,000.00 EGP (7,000,000 piastres)
+  },
+  {
+    id: 'pocket-event',
+    name: 'Events Budget Pocket',
+    nameAr: 'جيب ميزانيات الفعاليات',
+    receivedMinor: 22000000, // 220,000.00 EGP
+    committedMinor: 6500000, // 65,000.00 EGP
+    spentMinor: 8900000,     // 89,000.00 EGP
+    // Available = 220,000 - 89,000 - 65,000 = 66,000.00 EGP (6,600,000 piastres)
+  },
+  {
+    id: 'pocket-kit',
+    name: 'Workshops & Kits Pocket',
+    nameAr: 'جيب الورش التدريبية والمعدات',
+    receivedMinor: 8000000,  // 80,000.00 EGP
+    committedMinor: 1200000, // 12,000.00 EGP
+    spentMinor: 3100000,     // 31,000.00 EGP
+    // Available = 80,000 - 31,000 - 12,000 = 37,000.00 EGP (3,700,000 piastres)
+  },
+];
+
+export const STUDIO_LEDGER: StudioLedgerEntry[] = [
+  {
+    id: 'LEDGER-001',
+    groupId: 'TXG-2026-091',
+    timestamp: '2026-11-01 10:15',
+    pocketId: 'pocket-gen',
+    entryType: 'credit',
+    amountMinor: 5000000, // 50,000.00 EGP
+    description: 'Corporate annual partnership grant deposit via InstaPay',
+    descriptionAr: 'إيداع منحة الشراكة السنوية للشركات عبر إنستاباي',
+    status: 'posted',
+  },
+  {
+    id: 'LEDGER-002',
+    groupId: 'TXG-2026-104',
+    timestamp: '2026-11-03 12:40',
+    pocketId: 'pocket-event',
+    entryType: 'debit',
+    amountMinor: 1450000, // 14,500.00 EGP
+    description: 'Auditorium AV equipment rental advance payment',
+    descriptionAr: 'دفعة مقدمة لإيجار معدات الصوت والإضاءة للمسرح',
+    status: 'posted',
+  },
+  {
+    id: 'LEDGER-003',
+    groupId: 'TXG-2026-118',
+    timestamp: '2026-11-04 16:20',
+    pocketId: 'pocket-kit',
+    entryType: 'debit',
+    amountMinor: 820000, // 8,200.00 EGP
+    description: 'Procurement of 50 microcontroller hardware kits',
+    descriptionAr: 'شراء 50 حقيبة إلكترونية وميكروكنترولر للورش',
+    status: 'posted',
+  },
+  {
+    id: 'LEDGER-004',
+    groupId: 'TXG-2026-125',
+    timestamp: '2026-11-05 14:10',
+    pocketId: 'pocket-gen',
+    entryType: 'debit',
+    amountMinor: 450000, // 4,500.00 EGP
+    description: 'Incorrect catering invoice double payment',
+    descriptionAr: 'سداد مكرر بالخطأ لفاتورة ضيافة',
+    status: 'reversed',
+  },
+  {
+    id: 'LEDGER-005',
+    groupId: 'TXG-2026-125',
+    timestamp: '2026-11-05 14:35',
+    pocketId: 'pocket-gen',
+    entryType: 'credit',
+    amountMinor: 450000, // 4,500.00 EGP
+    description: 'Reversal of entry LEDGER-004 (Correction of duplicate catering payment)',
+    descriptionAr: 'قيد عكسي لتسوية LEDGER-004 (تصحيح السداد المكرر)',
+    status: 'posted',
+    reversalOfId: 'LEDGER-004',
+  },
+];
+
+export const STUDIO_EXPENSES: StudioExpenseRequest[] = [
+  {
+    id: 'EXP-2026-041',
+    title: 'High-Density Badge Printing & Lanyards',
+    titleAr: 'طباعة شارات الحضور والأشرطة المعلقة للمؤتمر',
+    amountMinor: 350000, // 3,500.00 EGP
+    requesterId: 'mem-4',
+    requesterName: 'Youssef Ahmed El-Deeb',
+    pocketId: 'pocket-event',
+    category: 'Operations',
+    currentStep: 'track_head',
+    requiresDualApproval: false,
+    trackHeadApproved: false,
+    treasurerApproved: false,
+  },
+  {
+    id: 'EXP-2026-042',
+    title: 'Industrial Automation Lab Hardware Kits',
+    titleAr: 'حقائب التدريب العملي لمختبر التحكم الآلي',
+    amountMinor: 780000, // 7,800.00 EGP (Exceeds 5,000 EGP -> Dual-approval required)
+    requesterId: 'mem-2',
+    requesterName: 'Nour El-Din Mahmoud',
+    pocketId: 'pocket-kit',
+    category: 'Hardware',
+    currentStep: 'treasurer',
+    requiresDualApproval: true,
+    trackHeadApproved: true,
+    treasurerApproved: false,
+  },
+];
+
+export const STUDIO_APPLICANTS: StudioApplicant[] = [
+  {
+    id: 'app-1',
+    name: 'Ziad Mohamed Fathy',
+    faculty: 'Engineering, 2nd Year',
+    university: 'Cairo University',
+    trackApplied: 'Web & Systems Track',
+    stage: 'interview',
+    score: 4.8,
+    evaluationNotes: 'Strong knowledge of React, Next.js, and HTTP protocols. Good portfolio of university projects.',
+  },
+  {
+    id: 'app-2',
+    name: 'Habiba Ashraf Nabil',
+    faculty: 'Computer Science, 1st Year',
+    university: 'Cairo University',
+    trackApplied: 'Web & Systems Track',
+    stage: 'applied',
+    score: 4.2,
+    evaluationNotes: 'Completed CS50, passionate about web standards and accessible design.',
+  },
+  {
+    id: 'app-3',
+    name: 'Ahmed Mostafa Radi',
+    faculty: 'Engineering, 3rd Year',
+    university: 'Cairo University',
+    trackApplied: 'Logistics & Venue Operations',
+    stage: 'accepted',
+    score: 5.0,
+    evaluationNotes: 'Previous experience in event coordination and crowd safety. Excellent communication skills.',
+  },
+];
+
+export const ADMIN_VERIFICATION_QUEUE: AdminVerificationItem[] = [
+  {
+    id: 'ver-1',
+    activitySlug: 'racing-cairo',
+    activityName: 'Cairo Formula Student Racing',
+    activityNameAr: 'فريق سباقات فورمولا طلاب هندسة القاهرة',
+    universityName: 'Cairo University',
+    accreditationRef: 'DOC-YOUTH-CU-2026-099',
+    applicantPresident: 'Hesham Mostafa Kamel',
+    status: 'pending',
+    appliedDate: '2026-11-02',
+  },
+  {
+    id: 'ver-2',
+    activitySlug: 'biotech-ainshams',
+    activityName: 'Biomedical Innovation Society',
+    activityNameAr: 'جمعية الابتكار الطبي الحيوي بجامعة عين شمس',
+    universityName: 'Ain Shams University',
+    accreditationRef: 'DOC-YOUTH-ASU-2026-141',
+    applicantPresident: 'Farah Hossam Eldin',
+    status: 'pending',
+    appliedDate: '2026-11-04',
+  },
+];
+
+export function getStudioMembers(): StudioMember[] {
+  return STUDIO_MEMBERS;
+}
+
+export function getStudioSessions(): StudioSession[] {
+  return STUDIO_SESSIONS;
+}
+
+export function getStudioTasks(): StudioTask[] {
+  return STUDIO_TASKS;
+}
+
+export function getStudioPockets(): StudioPocket[] {
+  return STUDIO_POCKETS;
+}
+
+export function getStudioLedger(): StudioLedgerEntry[] {
+  return STUDIO_LEDGER;
+}
+
+export function getStudioExpenses(): StudioExpenseRequest[] {
+  return STUDIO_EXPENSES;
+}
+
+export function getStudioApplicants(): StudioApplicant[] {
+  return STUDIO_APPLICANTS;
+}
+
+export function getAdminVerificationQueue(): AdminVerificationItem[] {
+  return ADMIN_VERIFICATION_QUEUE;
+}
+
+

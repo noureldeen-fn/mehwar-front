@@ -2,18 +2,24 @@
 
 import * as React from 'react';
 import { useTranslations, useLocale } from 'next-intl';
-import { Link, usePathname } from '@/i18n/routing';
+import { Link, usePathname, useRouter } from '@/i18n/routing';
 import { useTheme } from '@/providers/theme-provider';
 import { BrandWordmark } from '@/components/layout/brand-wordmark';
 import { CommandPalette } from '@/components/layout/command-palette';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { VerifiedBadge } from '@/components/ui/verified-badge';
+import { ORGANIZATIONS } from '@/lib/data';
 import {
   LayoutDashboard,
   Calendar,
-  ClipboardCheck,
   Users,
+  Layers,
+  QrCode,
+  CheckSquare,
+  UserPlus,
   Wallet,
+  BarChart3,
+  Megaphone,
   Settings,
   PanelLeftClose,
   PanelLeftOpen,
@@ -22,42 +28,118 @@ import {
   Sun,
   Moon,
   ChevronRight,
-  ShieldCheck,
   Menu,
   X,
+  ChevronsUpDown,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface StudioShellProps {
   children: React.ReactNode;
+  activitySlug?: string;
 }
 
-export function StudioShell({ children }: StudioShellProps) {
+export function StudioShell({ children, activitySlug: explicitActivity }: StudioShellProps) {
   const [isCollapsed, setIsCollapsed] = React.useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = React.useState(false);
+  const [orgMenuOpen, setOrgMenuOpen] = React.useState(false);
 
-  const t = useTranslations('studioPage');
-  const tNav = useTranslations('nav');
-  const tCommon = useTranslations('common');
+  const t = useTranslations('studioNav');
   const locale = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
   const { resolvedTheme, toggleTheme } = useTheme();
 
   const nextLocale = locale === 'ar' ? 'en' : 'ar';
 
+  // Determine active organization slug
+  const routeParts = pathname.split('/').filter(Boolean);
+  const detectedActivity =
+    explicitActivity ||
+    (routeParts[0] === 'studio' && routeParts[1] ? routeParts[1] : 'ieee-cairo');
+  const currentActivitySlug = detectedActivity;
+
+  const currentOrg =
+    ORGANIZATIONS.find((o) => o.slug === currentActivitySlug) || ORGANIZATIONS[0];
+
   const navItems = [
-    { href: '/studio', label: t('navOverview'), icon: LayoutDashboard },
-    { href: '/studio#events', label: t('navEvents'), icon: Calendar },
-    { href: '/studio#approvals', label: t('navApprovals'), icon: ClipboardCheck },
-    { href: '/studio#members', label: t('navMembers'), icon: Users },
-    { href: '/studio#finances', label: t('navFinances'), icon: Wallet },
-    { href: '/studio#settings', label: t('navSettings'), icon: Settings },
+    {
+      href: `/studio/${currentActivitySlug}`,
+      label: t('overview'),
+      icon: LayoutDashboard,
+      exact: true,
+    },
+    {
+      href: `/studio/${currentActivitySlug}/members`,
+      label: t('members'),
+      icon: Users,
+      exact: false,
+    },
+    {
+      href: `/studio/${currentActivitySlug}/tracks`,
+      label: t('tracks'),
+      icon: Layers,
+      exact: false,
+    },
+    {
+      href: `/studio/${currentActivitySlug}/sessions`,
+      label: t('sessions'),
+      icon: QrCode,
+      exact: false,
+    },
+    {
+      href: `/studio/${currentActivitySlug}/tasks`,
+      label: t('tasks'),
+      icon: CheckSquare,
+      exact: false,
+    },
+    {
+      href: `/studio/${currentActivitySlug}/events`,
+      label: t('events'),
+      icon: Calendar,
+      exact: false,
+    },
+    {
+      href: `/studio/${currentActivitySlug}/recruitment`,
+      label: t('recruitment'),
+      icon: UserPlus,
+      exact: false,
+    },
+    {
+      href: `/studio/${currentActivitySlug}/wallet`,
+      label: t('wallet'),
+      icon: Wallet,
+      exact: false,
+    },
+    {
+      href: `/studio/${currentActivitySlug}/insights`,
+      label: t('insights'),
+      icon: BarChart3,
+      exact: false,
+    },
+    {
+      href: `/studio/${currentActivitySlug}/announcements`,
+      label: t('announcements'),
+      icon: Megaphone,
+      exact: false,
+    },
+    {
+      href: `/studio/${currentActivitySlug}/settings`,
+      label: t('settings'),
+      icon: Settings,
+      exact: false,
+    },
   ];
 
   const handleOpenCommandPalette = () => {
     window.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'k', metaKey: true, ctrlKey: true })
     );
+  };
+
+  const handleSwitchOrg = (slug: string) => {
+    setOrgMenuOpen(false);
+    router.push(`/studio/${slug}`);
   };
 
   return (
@@ -69,13 +151,13 @@ export function StudioShell({ children }: StudioShellProps) {
           isCollapsed ? 'w-16' : 'w-64'
         )}
       >
-        <div className="flex flex-col">
+        <div className="flex flex-col flex-1 overflow-y-auto">
           {/* Sidebar Header with Brand Wordmark */}
-          <div className="h-16 flex items-center justify-between border-b border-line px-4">
+          <div className="h-14 flex items-center justify-between border-b border-line px-4 shrink-0">
             {!isCollapsed ? (
               <BrandWordmark />
             ) : (
-              <span className="font-[family-name:var(--font-fraunces)] font-semibold text-lg text-ink">
+              <span className="font-display font-semibold text-lg text-ink">
                 m
               </span>
             )}
@@ -83,8 +165,8 @@ export function StudioShell({ children }: StudioShellProps) {
               variant="ghost"
               size="iconSm"
               onClick={() => setIsCollapsed((prev) => !prev)}
-              aria-label={isCollapsed ? t('expandSidebar') : t('collapseSidebar')}
-              className="text-ink-soft hover:text-ink"
+              aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              className="text-ink-soft hover:text-ink min-h-[36px]"
             >
               {isCollapsed ? (
                 <PanelLeftOpen className="size-4 stroke-[1.5]" />
@@ -96,35 +178,70 @@ export function StudioShell({ children }: StudioShellProps) {
 
           {/* Organization & Campus Switcher */}
           {!isCollapsed && (
-            <div className="p-3 border-b border-line bg-ivory/40">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-ink truncate">
-                  فرع جامعة القاهرة
-                </span>
-                <Badge variant="verified" className="text-[10px] py-0 px-1.5">
-                  <ShieldCheck className="size-3 stroke-[1.5]" />
-                  <span>{tCommon('verified')}</span>
-                </Badge>
-              </div>
-              <p className="text-[11px] text-ink-soft truncate mt-0.5">
-                اتحاد مهندسي الكهرباء
-              </p>
+            <div className="p-3 border-b border-line bg-ivory/40 relative">
+              <button
+                type="button"
+                onClick={() => setOrgMenuOpen((prev) => !prev)}
+                className="w-full text-start p-2 rounded-[8px] border border-line bg-surface hover:bg-ivory transition-colors flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-medium text-ink text-xs truncate">
+                      {locale === 'ar' ? currentOrg.nameAr : currentOrg.name}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-ink-soft truncate mt-0.5">
+                    {locale === 'ar' ? currentOrg.universityAr : currentOrg.university}
+                  </div>
+                </div>
+                <ChevronsUpDown className="size-3.5 stroke-[1.5] text-ink-soft shrink-0" />
+              </button>
+
+              {orgMenuOpen && (
+                <div className="absolute top-full inset-x-3 mt-1 z-40 rounded-[10px] border border-line bg-surface p-1.5 shadow-token space-y-1">
+                  <div className="text-[10px] font-semibold text-ink-soft px-2 py-1">
+                    {t('switchActivity')}
+                  </div>
+                  {ORGANIZATIONS.slice(0, 4).map((org) => (
+                    <button
+                      key={org.slug}
+                      type="button"
+                      onClick={() => handleSwitchOrg(org.slug)}
+                      className={cn(
+                        'w-full text-start px-2 py-1.5 rounded-[6px] text-xs transition-colors flex items-center justify-between',
+                        org.slug === currentActivitySlug
+                          ? 'bg-ivory font-semibold text-ink'
+                          : 'text-ink-soft hover:text-ink hover:bg-ivory/60'
+                      )}
+                    >
+                      <span className="truncate">
+                        {locale === 'ar' ? org.nameAr : org.name}
+                      </span>
+                      {org.slug === currentActivitySlug && (
+                        <VerifiedBadge size="sm" showTooltip={false} />
+                      )}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
-          {/* Navigation Links */}
-          <nav className="p-2 space-y-1">
+          {/* Navigation Links (Linear-level density) */}
+          <nav className="p-2 space-y-0.5 flex-1 overflow-y-auto">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = pathname === item.href;
+              const isActive = item.exact
+                ? pathname === item.href
+                : pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'flex items-center gap-3 px-3 py-2 rounded-[8px] text-xs font-medium transition-colors duration-150',
+                    'flex items-center gap-3 px-2.5 py-1.5 rounded-[6px] text-xs font-medium transition-colors duration-150',
                     isActive
-                      ? 'bg-ivory text-ink border border-line shadow-token'
+                      ? 'bg-ivory text-ink border border-line shadow-token font-semibold'
                       : 'text-ink-soft hover:text-ink hover:bg-ivory/60'
                   )}
                   title={isCollapsed ? item.label : undefined}
@@ -137,16 +254,25 @@ export function StudioShell({ children }: StudioShellProps) {
           </nav>
         </div>
 
-        {/* Sidebar Footer with Collapse Hint & Home Link */}
-        <div className="p-3 border-t border-line space-y-2">
+        {/* Sidebar Footer with Link to Public Mehwar & Admin */}
+        <div className="p-3 border-t border-line space-y-1.5 shrink-0">
           {!isCollapsed && (
-            <Link
-              href="/"
-              className="flex items-center justify-between px-2 py-1.5 rounded-[6px] text-xs text-ink-soft hover:text-ink hover:bg-ivory transition-colors duration-150"
-            >
-              <span>{tNav('explore')}</span>
-              <ChevronRight className={cn('size-3.5 stroke-[1.5]', locale === 'ar' && 'rotate-180')} />
-            </Link>
+            <>
+              <Link
+                href={`/a/${currentActivitySlug}`}
+                className="flex items-center justify-between px-2 py-1.5 rounded-[6px] text-xs text-ink-soft hover:text-ink hover:bg-ivory transition-colors duration-150"
+              >
+                <span>{locale === 'ar' ? 'صفحة النشاط العامة' : 'Public Profile'}</span>
+                <ChevronRight className="size-3.5 stroke-[1.5] rtl:rotate-180" />
+              </Link>
+              <Link
+                href="/admin"
+                className="flex items-center justify-between px-2 py-1.5 rounded-[6px] text-xs text-ink-soft hover:text-ink hover:bg-ivory transition-colors duration-150"
+              >
+                <span>{locale === 'ar' ? 'إدارة المنصة' : 'Platform Admin'}</span>
+                <ChevronRight className="size-3.5 stroke-[1.5] rtl:rotate-180" />
+              </Link>
+            </>
           )}
         </div>
       </aside>
@@ -159,7 +285,7 @@ export function StudioShell({ children }: StudioShellProps) {
             onClick={() => setMobileDrawerOpen(false)}
             aria-hidden="true"
           />
-          <aside className="fixed inset-y-0 start-0 z-50 w-64 border-e border-line bg-surface p-4 shadow-token flex flex-col justify-between">
+          <aside className="fixed inset-y-0 start-0 z-50 w-64 border-e border-line bg-surface p-4 shadow-token flex flex-col justify-between overflow-y-auto">
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-line pb-3">
                 <BrandWordmark />
@@ -167,20 +293,36 @@ export function StudioShell({ children }: StudioShellProps) {
                   variant="ghost"
                   size="iconSm"
                   onClick={() => setMobileDrawerOpen(false)}
+                  className="min-h-[36px]"
                 >
                   <X className="size-4 stroke-[1.5]" />
                 </Button>
               </div>
 
-              <nav className="space-y-1">
+              <div className="p-2 rounded-[8px] bg-ivory/60 border border-line text-xs">
+                <div className="font-semibold text-ink">
+                  {locale === 'ar' ? currentOrg.nameAr : currentOrg.name}
+                </div>
+                <div className="text-[11px] text-ink-soft mt-0.5">
+                  {locale === 'ar' ? currentOrg.universityAr : currentOrg.university}
+                </div>
+              </div>
+
+              <nav className="space-y-0.5">
                 {navItems.map((item) => {
                   const Icon = item.icon;
+                  const isActive = item.exact
+                    ? pathname === item.href
+                    : pathname.startsWith(item.href);
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
                       onClick={() => setMobileDrawerOpen(false)}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-[8px] text-xs font-medium text-ink hover:bg-ivory transition-colors duration-150"
+                      className={cn(
+                        'flex items-center gap-3 px-3 py-2 rounded-[8px] text-xs font-medium transition-colors duration-150',
+                        isActive ? 'bg-ivory text-ink font-semibold' : 'text-ink-soft hover:text-ink hover:bg-ivory/60'
+                      )}
                     >
                       <Icon className="size-4 stroke-[1.5]" />
                       <span>{item.label}</span>
@@ -189,6 +331,23 @@ export function StudioShell({ children }: StudioShellProps) {
                 })}
               </nav>
             </div>
+
+            <div className="pt-4 border-t border-line space-y-1">
+              <Link
+                href="/admin"
+                onClick={() => setMobileDrawerOpen(false)}
+                className="block text-xs text-ink-soft hover:text-ink py-1"
+              >
+                {locale === 'ar' ? 'إدارة المنصة المركزية' : 'Platform Admin'}
+              </Link>
+              <Link
+                href="/"
+                onClick={() => setMobileDrawerOpen(false)}
+                className="block text-xs text-ink-soft hover:text-ink py-1"
+              >
+                {t('backToMehwar')}
+              </Link>
+            </div>
           </aside>
         </div>
       )}
@@ -196,77 +355,71 @@ export function StudioShell({ children }: StudioShellProps) {
       {/* Main Content Column */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Studio Top Header */}
-        <header className="sticky top-0 z-20 h-16 border-b border-line bg-surface/95 flex items-center justify-between ps-4 pe-4 md:ps-6 md:pe-6 lg:ps-8 lg:pe-8 transition-colors duration-150">
-          {/* Breadcrumb & Mobile Toggle */}
+        <header className="sticky top-0 z-20 h-14 border-b border-line bg-surface/95 flex items-center justify-between ps-4 pe-4 md:ps-6 md:pe-6 lg:ps-8 lg:pe-8 transition-colors duration-150">
           <div className="flex items-center gap-3">
             <Button
               variant="outline"
               size="iconSm"
               onClick={() => setMobileDrawerOpen(true)}
-              className="lg:hidden size-9"
-              aria-label={tNav('openMenu')}
+              className="lg:hidden size-8"
+              aria-label="Open sidebar"
             >
               <Menu className="size-4 stroke-[1.5]" />
             </Button>
 
-            {/* Breadcrumb Navigation */}
-            <nav className="flex items-center gap-1.5 text-xs text-ink-soft" aria-label="Breadcrumb">
-              <Link href="/studio" className="hover:text-ink transition-colors duration-150 font-medium">
-                {t('breadcrumbStudio')}
+            {/* Linear-style breadcrumb */}
+            <div className="flex items-center gap-1.5 text-xs text-ink-soft font-medium">
+              <Link href="/studio" className="hover:text-ink transition-colors">
+                Mehwar Studio
               </Link>
-              <span className="text-ink-soft/40">/</span>
-              <span className="text-ink font-semibold">{t('breadcrumbOverview')}</span>
-            </nav>
+              <span>/</span>
+              <span className="text-ink font-semibold">
+                {locale === 'ar' ? currentOrg.nameAr : currentOrg.name}
+              </span>
+            </div>
           </div>
 
-          {/* Quick Actions & Header Controls */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Command Palette Trigger */}
+          {/* Quick Actions & System Controls */}
+          <div className="flex items-center gap-2">
+            {/* Quick Search trigger (Command Palette Ctrl/Cmd+K) */}
             <button
               type="button"
               onClick={handleOpenCommandPalette}
-              className="flex items-center gap-2 h-9 ps-3 pe-2.5 rounded-[8px] border border-line bg-ivory/80 text-xs text-ink-soft hover:border-ink-soft/40 hover:text-ink transition-colors duration-150 cursor-pointer"
-              aria-label={tNav('commandSearchPlaceholder')}
+              className="hidden sm:flex items-center gap-2 h-8 px-2.5 rounded-[6px] border border-line bg-ivory/80 text-xs text-ink-soft hover:border-ink-soft/40 hover:text-ink transition-colors duration-150 cursor-pointer"
             >
-              <Search className="size-4 stroke-[1.5]" />
-              <span className="hidden md:inline-block">
-                {tNav('commandSearchPlaceholder')}
-              </span>
-              <kbd className="ms-1.5 hidden sm:inline-flex items-center gap-0.5 rounded-[4px] border border-line bg-surface ps-1.5 pe-1.5 py-0.5 text-[10px] font-mono text-ink-soft tabular-nums">
-                {tNav('commandKbd')}
-              </kbd>
+              <Search className="size-3.5 stroke-[1.5]" />
+              <span className="font-mono text-[10px] tabular-nums">Ctrl+K</span>
             </button>
 
-            {/* Locale Switcher */}
+            {/* Language Switcher */}
             <Link
               href={pathname}
               locale={nextLocale}
-              className="inline-flex items-center gap-1.5 h-9 ps-2.5 pe-2.5 rounded-[8px] border border-line bg-surface text-xs font-medium text-ink hover:bg-ivory transition-colors duration-150"
-              aria-label={tNav('toggleLanguage')}
+              className="inline-flex items-center gap-1 h-8 px-2 rounded-[6px] border border-line bg-surface text-xs font-medium text-ink hover:bg-ivory transition-colors duration-150"
             >
-              <Globe className="size-4 stroke-[1.5] text-ink-soft" />
+              <Globe className="size-3.5 stroke-[1.5] text-ink-soft" />
               <span>{nextLocale === 'ar' ? 'العربية' : 'EN'}</span>
             </Link>
 
-            {/* Theme Toggle */}
+            {/* Dark Theme Toggle */}
             <Button
               variant="outline"
               size="iconSm"
               onClick={toggleTheme}
-              aria-label={tNav('themeToggle')}
-              className="size-9"
+              aria-label="Toggle dark mode"
+              className="size-8"
             >
               {resolvedTheme === 'dark' ? (
-                <Sun className="size-4 stroke-[1.5] text-ink" />
+                <Sun className="size-3.5 stroke-[1.5] text-ink" />
               ) : (
-                <Moon className="size-4 stroke-[1.5] text-ink" />
+                <Moon className="size-3.5 stroke-[1.5] text-ink" />
               )}
             </Button>
           </div>
         </header>
 
-        {/* Content Area - Full width support for tables & dense dashboards */}
-        <main className="flex-1 p-4 md:p-6 lg:p-8 w-full">
+        {/* Studio Main Workspace Body */}
+        <main className="flex-1 overflow-x-hidden">
           {children}
         </main>
       </div>
