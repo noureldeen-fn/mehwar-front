@@ -1,0 +1,96 @@
+/* Mehwar Design Tokens - Single Source of Truth */
+:root {
+  --ink: #121826;
+  --ink-soft: #4A5263;
+  --ivory: #F6F2EA;
+  --surface: #FFFDF9;
+  --line: #E3DDD1;
+  --primary: #C23B22; /* Vermilion */
+  --primary-fg: #FFFDF9;
+  --accent-bright: #E4572E; /* Map & illustrations only, never text */
+  --brass: #B8893A; /* Verified badge */
+  --nile: #0F6E66; /* Charts, positive trends, info */
+  --success: #1E7A4F;
+  --warning: #8A5A10;
+  --danger: #B42318;
+  --radius-card: 12px;
+  --radius-input: 10px;
+  --shadow: 0 1px 2px rgba(18, 24, 38, 0.06), 0 4px 16px rgba(18, 24, 38, 0.06);
+  --font-display: var(--font-fraunces), var(--font-reem-kufi), 'Fraunces', 'Reem Kufi', serif;
+  --font-ui: var(--font-inter), var(--font-ibm-plex-arabic), 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+
+  /* Motion tokens: 150ms for hovers/toggles, 200-250ms for sheets/dialogs */
+  --duration-hover: 150ms;
+  --duration-sheet: 220ms;
+  --ease-motion: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Layout and Spacing grid */
+  --max-content-width: 1200px;
+  --page-gutter-mobile: 16px;
+  --page-gutter-tablet: 24px;
+  --page-gutter-desktop: 32px;
+
+  /* shadcn/ui mappings to custom tokens */
+  --background: var(--ivory);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary-foreground: var(--primary-fg);
+  --secondary: var(--ivory);
+  --secondary-foreground: var(--ink);
+  --muted: var(--ivory);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--ivory);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--primary-fg);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--primary);
+  --radius: var(--radius-input);
+}
+
+.dark {
+  --ivory: #0E131D;
+  --surface: #161D2A;
+  --ink: #EDE8DE;
+  --ink-soft: #AEB4C0;
+  --line: #262F40;
+  --primary: #F06A47;
+  --primary-fg: #0E131D;
+  --shadow: 0 1px 2px rgba(14, 19, 29, 0.35), 0 4px 16px rgba(14, 19, 29, 0.35);
+
+  /* shadcn/ui dark mappings */
+  --background: var(--ivory);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary-foreground: var(--primary-fg);
+  --secondary: var(--ivory);
+  --secondary-foreground: var(--ink);
+  --muted: var(--ivory);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--ivory);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--primary-fg);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--primary);
+}
+
+:lang(ar) {
+  --font-display: var(--font-reem-kufi), 'Reem Kufi', serif;
+  --font-ui: var(--font-ibm-plex-arabic), 'IBM Plex Sans Arabic', sans-serif;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+:lang(ar) * {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
