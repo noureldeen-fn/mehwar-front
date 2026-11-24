@@ -54,14 +54,10 @@ export function HeroSection() {
           </Badge>
         </div>
 
-        {/* Typographic Hero Wordmark: mehwar (Fraunces 600) + محور (Reem Kufi 600) */}
+        {/* Typographic Hero Wordmark: Masar */}
         <div className="flex items-center justify-center gap-3 select-none">
           <span className="font-[family-name:var(--font-fraunces)] text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-ink">
-            mehwar
-          </span>
-          <span className="text-line text-3xl font-light select-none">/</span>
-          <span className="font-[family-name:var(--font-reem-kufi)] text-4xl sm:text-5xl md:text-6xl font-semibold text-ink">
-            محور
+            Masar
           </span>
         </div>
 

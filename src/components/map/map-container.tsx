@@ -36,16 +36,16 @@ const DEFAULT_CENTER: [number, number] = [31.2357, 30.0444];
 const DEFAULT_ZOOM = 11;
 
 /**
- * Mehwar Custom Map Style Specification
+ * Masar Custom Map Style Specification
  * Strict Palette:
  * - Land: Ivory (#F6F2EA)
  * - Water: Nile-teal (#0F6E66)
  * - Line roads: Soft line (#E3DDD1)
  * - Zero third-party clutter
  */
-const MEHWAR_MAP_STYLE: maplibregl.StyleSpecification = {
+const MASAR_MAP_STYLE: maplibregl.StyleSpecification = {
   version: 8,
-  name: 'Mehwar Palette',
+  name: 'Masar Palette',
   sources: {
     // Nile River & Coastal GeoJSON
     nileWater: {
@@ -208,7 +208,7 @@ export function MapContainer() {
 
     const map = new maplibregl.Map({
       container: mapNodeRef.current,
-      style: MEHWAR_MAP_STYLE,
+      style: MASAR_MAP_STYLE,
       center: DEFAULT_CENTER,
       zoom: DEFAULT_ZOOM,
       minZoom: 6,

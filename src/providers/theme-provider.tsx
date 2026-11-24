@@ -17,7 +17,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = React.useState<Theme>(() => {
     if (typeof window === 'undefined') return 'light';
     try {
-      const saved = localStorage.getItem('mehwar-theme') as Theme | null;
+      const saved = (localStorage.getItem('masar-theme') || localStorage.getItem('mehwar-theme')) as Theme | null;
       if (saved && (saved === 'light' || saved === 'dark' || saved === 'system')) {
         return saved;
       }
@@ -58,7 +58,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const setTheme = React.useCallback((newTheme: Theme) => {
     setThemeState(newTheme);
     try {
-      localStorage.setItem('mehwar-theme', newTheme);
+      localStorage.setItem('masar-theme', newTheme);
     } catch {
       // LocalStorage unavailable
     }

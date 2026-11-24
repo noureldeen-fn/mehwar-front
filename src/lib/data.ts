@@ -1523,7 +1523,7 @@ export const STUDIO_SESSIONS: StudioSession[] = [
     lateCount: 4,
     absentCount: 3,
     status: 'scheduled',
-    qrPayload: 'https://mehwar.edu/attend/ses-1-live-auth',
+    qrPayload: 'https://masar.edu/attend/ses-1-live-auth',
   },
   {
     id: 'ses-2',
@@ -1539,7 +1539,7 @@ export const STUDIO_SESSIONS: StudioSession[] = [
     lateCount: 2,
     absentCount: 1,
     status: 'scheduled',
-    qrPayload: 'https://mehwar.edu/attend/ses-2-live-auth',
+    qrPayload: 'https://masar.edu/attend/ses-2-live-auth',
   },
 ];
 

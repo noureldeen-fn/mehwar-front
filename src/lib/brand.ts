@@ -1,4 +1,4 @@
 export const BRAND = {
-  en: 'mehwar',
-  ar: 'محور',
+  en: 'Masar',
+  ar: 'Masar',
 } as const;

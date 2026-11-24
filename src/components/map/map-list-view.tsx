@@ -18,7 +18,7 @@ export interface MapListViewProps {
 }
 
 /**
- * Accessible List View for the Mehwar Map
+ * Accessible List View for the Masar Map
  * 
  * Strict enterprise rules:
  * 1. Guarantees full keyboard and screen-reader access to all mapped entities.

@@ -1,5 +1,5 @@
 /**
- * Mehwar Integer Money Utility
+ * Masar Integer Money Utility
  * 
  * Strict enterprise rules:
  * 1. All monetary values from the backend are integer piastres (1 EGP = 100 piastres / qirsh).

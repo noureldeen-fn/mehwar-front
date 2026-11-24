@@ -102,7 +102,7 @@ export function DataTable<T extends Record<string, unknown>>({
   pageIndex = 1,
   pageSize = 10,
   totalRecords,
-  filenamePrefix = 'mehwar-export',
+  filenamePrefix = 'masar-export',
   className,
 }: DataTableProps<T>) {
   const t = useTranslations('ui.dataTable');

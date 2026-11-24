@@ -412,7 +412,7 @@ export function StudioDashboard({ initialRoster }: StudioDashboardProps) {
             searchPlaceholder="بحث باسم العضو أو اللجنة..."
             totalRecords={initialRoster.length}
             pageSize={10}
-            filenamePrefix="mehwar-roster"
+            filenamePrefix="masar-roster"
           />
         </div>
       )}

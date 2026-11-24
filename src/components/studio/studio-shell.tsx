@@ -254,7 +254,7 @@ export function StudioShell({ children, activitySlug: explicitActivity }: Studio
           </nav>
         </div>
 
-        {/* Sidebar Footer with Link to Public Mehwar & Admin */}
+        {/* Sidebar Footer with Link to Public Masar & Admin */}
         <div className="p-3 border-t border-line space-y-1.5 shrink-0">
           {!isCollapsed && (
             <>
@@ -345,7 +345,7 @@ export function StudioShell({ children, activitySlug: explicitActivity }: Studio
                 onClick={() => setMobileDrawerOpen(false)}
                 className="block text-xs text-ink-soft hover:text-ink py-1"
               >
-                {t('backToMehwar')}
+                {t('backToMasar')}
               </Link>
             </div>
           </aside>
@@ -370,7 +370,7 @@ export function StudioShell({ children, activitySlug: explicitActivity }: Studio
             {/* Linear-style breadcrumb */}
             <div className="flex items-center gap-1.5 text-xs text-ink-soft font-medium">
               <Link href="/studio" className="hover:text-ink transition-colors">
-                Mehwar Studio
+                Masar Studio
               </Link>
               <span>/</span>
               <span className="text-ink font-semibold">

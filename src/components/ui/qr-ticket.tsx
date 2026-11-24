@@ -49,11 +49,11 @@ function downloadIcsCalendarFile({
   const icsContent = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Mehwar Student Platform//Event Ticket//EN',
+    'PRODID:-//Masar Student Platform//Event Ticket//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:ticket-${Date.now()}@mehwar.edu`,
+    `UID:ticket-${Date.now()}@masar.edu`,
     `DTSTAMP:${formatIcsDate(now)}`,
     `DTSTART:${formatIcsDate(start)}`,
     `DTEND:${formatIcsDate(end)}`,
@@ -102,7 +102,7 @@ export function QrTicketCard({
   const t = useTranslations('ui.qrTicket');
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
 
-  const payload = qrPayload || `MEHWAR:${ticketId}:${attendeeName}`;
+  const payload = qrPayload || `MASAR:${ticketId}:${attendeeName}`;
 
   React.useEffect(() => {
     if (canvasRef.current) {

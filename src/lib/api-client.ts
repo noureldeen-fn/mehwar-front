@@ -1,5 +1,5 @@
 /**
- * Mehwar Enterprise API Client
+ * Masar Enterprise API Client
  * 
  * Strict enterprise rules:
  * 1. Backend-for-Frontend (BFF) Pattern: All session authentication relies on httpOnly cookies

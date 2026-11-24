@@ -27,7 +27,7 @@ export function StudioAnnouncementsClient({ activity }: StudioAnnouncementsClien
   const [broadcasts, setBroadcasts] = React.useState<BroadcastRecord[]>([
     {
       id: 'b-1',
-      body: 'Reminder: Tomorrow is the distributed systems technical session in Hall 3101 at 14:00 sharp. Attendance is verified via Mehwar QR.',
+      body: 'Reminder: Tomorrow is the distributed systems technical session in Hall 3101 at 14:00 sharp. Attendance is verified via Masar QR.',
       target: 'All Activity Members',
       sentAt: '2026-11-06 18:30',
       sender: 'Karim Khaled (President)',
@@ -46,7 +46,7 @@ export function StudioAnnouncementsClient({ activity }: StudioAnnouncementsClien
     if (!message.trim()) return;
 
     const encodedText = encodeURIComponent(
-      `[${activity.name}]\n\n${message}\n\n— Verified via Mehwar Platform`
+      `[${activity.name}]\n\n${message}\n\n— Verified via Masar Platform`
     );
     const whatsappUrl = `https://wa.me/?text=${encodedText}`;
 

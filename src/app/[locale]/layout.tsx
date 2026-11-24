@@ -23,7 +23,7 @@ export async function generateMetadata({
   }
   const messages = (await import(`../../../messages/${locale}.json`)).default as Record<string, Record<string, string>>;
   return {
-    title: messages.meta?.title ?? 'Mehwar',
+    title: messages.meta?.title ?? 'Masar',
     description: messages.meta?.description ?? '',
   };
 }

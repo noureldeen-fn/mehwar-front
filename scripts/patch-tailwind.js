@@ -11,6 +11,6 @@ if (fs.existsSync(target)) {
   if (content.includes('s=new jt.default(o)')) {
     content = content.replace('s=new jt.default(o)', 's=new (jt.default?.default || jt.default)(o)');
     fs.writeFileSync(target, content, 'utf8');
-    console.log('[Mehwar Build] Applied compatibility patch to @tailwindcss/node');
+    console.log('[Masar Build] Applied compatibility patch to @tailwindcss/node');
   }
 }

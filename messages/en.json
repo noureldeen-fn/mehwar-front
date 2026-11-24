@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "Mehwar | The Unified Platform for University Student Activities in Egypt and MENA",
+    "title": "Masar | The Unified Platform for University Student Activities in Egypt and MENA",
     "description": "Enterprise-grade digital infrastructure for student unions, collegiate clubs, event operations, and activity verification"
   },
   "brand": {
-    "name": "mehwar",
+    "name": "Masar",
     "tagLine": "The University Student Activities Platform",
-    "emblemAlt": "Mehwar"
+    "emblemAlt": "Masar"
   },
   "nav": {
     "explore": "Explore",
@@ -292,10 +292,10 @@
     "auditYouthCare": "Youth Care General Director"
   },
   "landing": {
-    "tagline": "Every student activity, around one centre",
+    "tagline": "Every student activity, united in Masar",
     "ctaMap": "Explore the city",
     "ctaStudio": "Bring your activity",
-    "mapGlimpseTitle": "Mehwar Urban Campus Map",
+    "mapGlimpseTitle": "Masar Urban Campus Map",
     "mapGlimpseSubtitle": "Explore collegiate societies and live summits with tiered isometric buildings and activity heat glow",
     "mapGlimpseBadge": "Live & Interactive",
     "mapGlimpseCta": "Enter Interactive Map",
@@ -317,7 +317,7 @@
     "valueBlockUniversitiesFeature3": "Protection of students from unaccredited groups"
   },
   "map": {
-    "title": "Mehwar Interactive Campus Map",
+    "title": "Masar Interactive Campus Map",
     "subtitle": "An urban simulation of collegiate societies, active events, and campuses across Egypt",
     "searchPlaceholder": "Search university, club, or event on map...",
     "filterAll": "All Entities",
@@ -405,7 +405,7 @@
     "viewPass": "View Official Entry Pass"
   },
   "auth": {
-    "signInTitle": "Sign in to Mehwar",
+    "signInTitle": "Sign in to Masar",
     "signInSubtitle": "The unified platform for collegiate student activities",
     "googleButton": "Continue with Google",
     "orDivider": "or via email magic link",
@@ -439,7 +439,7 @@
     "guardianNotice": "A digital confirmation form will be emailed to your guardian for extracurricular approval",
     "aiMatchingDisabledNotice": "Automated AI matching and profiling is disabled for accounts under 18",
     "onboardingCompleteTitle": "Profile Created Successfully",
-    "goToMap": "Go to Mehwar Map",
+    "goToMap": "Go to Masar Map",
     "goToExplore": "Explore Events"
   },
   "error": {
@@ -473,7 +473,7 @@
     }
   },
   "footer": {
-    "description": "Mehwar is the enterprise platform for student governance, event logistics, and institutional accreditation across Egyptian and MENA university campuses.",
+    "description": "Masar is the enterprise platform for student governance, event logistics, and institutional accreditation across Egyptian and MENA university campuses.",
     "colPlatformTitle": "Platform",
     "colPlatformLinks": {
       "explore": "Explore Gatherings",
@@ -502,7 +502,7 @@
       "studentCode": "Collegiate Honor Code",
       "security": "Platform Security Standards"
     },
-    "copyright": "All rights reserved. Mehwar Student Activities Platform 2026",
+    "copyright": "All rights reserved. Masar Student Activities Platform 2026",
     "regionNotice": "Arab Republic of Egypt and MENA Region"
   },
   "apiErrors": {
@@ -731,7 +731,7 @@
       "localeToggle": "CV Language",
       "printAction": "Print / Save as PDF",
       "close": "Close Preview",
-      "verifiedWatermark": "Official Mehwar Verified Credential Record",
+      "verifiedWatermark": "Official Masar Verified Credential Record",
       "summary": "Professional Summary",
       "education": "University Education",
       "verifiedExperience": "Verified Student Leadership & Operations",
@@ -749,11 +749,11 @@
     "events": "Events & Check-in",
     "recruitment": "Recruitment Pipeline",
     "wallet": "Wallet & Ledger",
-    "insights": "Mehwar Insights",
+    "insights": "Masar Insights",
     "announcements": "Announcements",
     "settings": "Studio Settings",
     "switchActivity": "Switch Activity",
-    "backToMehwar": "Back to Platform"
+    "backToMasar": "Back to Masar"
   },
   "studioOverview": {
     "title": "Operational Command Center",
@@ -819,7 +819,7 @@
     "saveSession": "Create Session",
     "projectorMode": "Projection Mode",
     "projectorTitle": "Live Session Attendance QR",
-    "projectorInstructions": "Scan via Mehwar mobile camera to record verified attendance",
+    "projectorInstructions": "Scan via Masar mobile camera to record verified attendance",
     "attendanceRoster": "Attendance Roster",
     "present": "Present",
     "late": "Late",
@@ -963,7 +963,7 @@
     "payoutBtn": "Execute Payment"
   },
   "studioInsights": {
-    "title": "Mehwar Insights",
+    "title": "Masar Insights",
     "subtitle": "Standardized performance telemetry, attendance velocity, and metric drill-down",
     "overviewTab": "Standardized Telemetry",
     "tracksTab": "Track Comparison",

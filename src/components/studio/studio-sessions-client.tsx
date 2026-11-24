@@ -106,7 +106,7 @@ export function StudioSessionsClient({
       lateCount: 0,
       absentCount: 0,
       status: 'scheduled',
-      qrPayload: `https://mehwar.edu/attend/ses-${Date.now()}`,
+      qrPayload: `https://masar.edu/attend/ses-${Date.now()}`,
     };
 
     setSessions((prev) => [newSes, ...prev]);
