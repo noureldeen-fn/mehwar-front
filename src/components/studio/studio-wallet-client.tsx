@@ -9,6 +9,15 @@ import {
   StudioExpenseRequest,
 } from '@/lib/data';
 import { formatEGP, parseEGPToPiastres } from '@/lib/money';
+import {
+  useWalletQuery,
+  useRecordIncomeMutation,
+  useTransferPocketMutation,
+  useSubmitExpenseMutation,
+  useApproveExpenseMutation,
+  useReverseLedgerMutation,
+  useTogglePeriodMutation,
+} from '@/lib/hooks/use-studio-queries';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -39,15 +48,23 @@ export function StudioWalletClient({
   const t = useTranslations('studioWallet');
   const locale = useLocale();
 
-  // Accounting Period State
-  const [isPeriodOpen, setIsPeriodOpen] = React.useState(true);
+  // Accounting Period & Financial Data State via TanStack Query
+  const { data: walletData } = useWalletQuery(activity.slug);
+  const recordIncomeMutation = useRecordIncomeMutation(activity.slug);
+  const transferPocketMutation = useTransferPocketMutation(activity.slug);
+  const submitExpenseMutation = useSubmitExpenseMutation(activity.slug);
+  const approveExpenseMutation = useApproveExpenseMutation(activity.slug);
+  const reverseLedgerMutation = useReverseLedgerMutation(activity.slug);
+  const togglePeriodMutation = useTogglePeriodMutation(activity.slug);
+
+  const isPeriodOpen = walletData?.isPeriodOpen ?? true;
+  const setIsPeriodOpen = (open: boolean) => togglePeriodMutation.mutate(open);
   const [reopenModalOpen, setReopenModalOpen] = React.useState(false);
   const [auditReason, setAuditReason] = React.useState('');
 
-  // Financial Data State
-  const [pockets, setPockets] = React.useState<StudioPocket[]>(initialPockets);
-  const [ledger, setLedger] = React.useState<StudioLedgerEntry[]>(initialLedger);
-  const [expenses, setExpenses] = React.useState<StudioExpenseRequest[]>(initialExpenses);
+  const pockets = walletData?.pockets ?? initialPockets;
+  const ledger = walletData?.ledger ?? initialLedger;
+  const expenses = walletData?.expenses ?? initialExpenses;
 
   // Modals State
   const [incomeModalOpen, setIncomeModalOpen] = React.useState(false);
@@ -75,31 +92,8 @@ export function StudioWalletClient({
 
   // Reversal Action
   const handleReverseEntry = (entry: StudioLedgerEntry) => {
-    if (!isPeriodOpen) return;
-    if (entry.status === 'reversed') return;
-
-    const reversalId = `REV-${(ledger.length + 1).toString().padStart(4, '0')}`;
-    const nowTime = '2026-11-07 14:30';
-
-    // Create balancing entry: If original was debit -> reversal is credit, and vice-versa
-    const balancingType = entry.entryType === 'debit' ? 'credit' : 'debit';
-    const reversalEntry: StudioLedgerEntry = {
-      id: reversalId,
-      groupId: entry.groupId,
-      timestamp: `${nowTime} (Africa/Cairo)`,
-      pocketId: entry.pocketId,
-      entryType: balancingType,
-      amountMinor: entry.amountMinor,
-      description: `Reversal of ${entry.id}: ${entry.description}`,
-      descriptionAr: `قيد عكسي لتسوية ${entry.id}: ${entry.descriptionAr}`,
-      status: 'posted',
-      reversalOfId: entry.id,
-    };
-
-    setLedger((prev) => [
-      reversalEntry,
-      ...prev.map((e) => (e.id === entry.id ? { ...e, status: 'reversed' as const } : e)),
-    ]);
+    if (!isPeriodOpen || entry.status === 'reversed') return;
+    reverseLedgerMutation.mutate(entry.id);
   };
 
   // Record Income Handler
@@ -110,86 +104,33 @@ export function StudioWalletClient({
     const amountMinor = parseEGPToPiastres(incomeAmountEgp);
     if (amountMinor <= 0) return;
 
-    const txId = `LEDGER-${(ledger.length + 1).toString().padStart(4, '0')}`;
-    const nowTime = '2026-11-07 14:30';
-
-    const newEntry: StudioLedgerEntry = {
-      id: txId,
-      groupId: `TXG-${(ledger.length + 1).toString().padStart(4, '0')}`,
-      timestamp: `${nowTime} (Africa/Cairo)`,
-      pocketId: incomePocketId,
-      entryType: 'credit',
-      amountMinor,
-      description: incomeDesc || 'Direct sponsor deposit / InstaPay transfer',
-      descriptionAr: incomeDesc || 'إيداع منحة رعاية أو تحويل إنستاباي',
-      status: 'posted',
-    };
-
-    setLedger((prev) => [newEntry, ...prev]);
-    setPockets((prev) =>
-      prev.map((p) =>
-        p.id === incomePocketId
-          ? { ...p, receivedMinor: p.receivedMinor + amountMinor }
-          : p
-      )
+    recordIncomeMutation.mutate(
+      { pocketId: incomePocketId, amountMinor, description: incomeDesc },
+      {
+        onSuccess: () => {
+          setIncomeModalOpen(false);
+          setIncomeDesc('');
+        },
+      }
     );
-
-    setIncomeModalOpen(false);
-    setIncomeDesc('');
   };
 
   // Balanced Transfer Handler
   const handleBalancedTransfer = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isPeriodOpen) return;
-    if (transferSource === transferDest) return;
+    if (!isPeriodOpen || transferSource === transferDest) return;
 
     const amountMinor = parseEGPToPiastres(transferAmountEgp);
     if (amountMinor <= 0) return;
 
-    const nowTime = '2026-11-07 14:30';
-    const sharedGroupId = `TXG-XFER-${(ledger.length + 1).toString().padStart(4, '0')}`;
-
-    // Double-entry pair: Debit source pocket, Credit destination pocket
-    const debitEntry: StudioLedgerEntry = {
-      id: `LEDGER-${(ledger.length + 1).toString().padStart(4, '0')}A`,
-      groupId: sharedGroupId,
-      timestamp: `${nowTime} (Africa/Cairo)`,
-      pocketId: transferSource,
-      entryType: 'debit',
-      amountMinor,
-      description: `Transfer to pocket ${transferDest}`,
-      descriptionAr: `تحويل صادر إلى جيب ${transferDest}`,
-      status: 'posted',
-    };
-
-    const creditEntry: StudioLedgerEntry = {
-      id: `LEDGER-${(ledger.length + 1).toString().padStart(4, '0')}B`,
-      groupId: sharedGroupId,
-      timestamp: `${nowTime} (Africa/Cairo)`,
-      pocketId: transferDest,
-      entryType: 'credit',
-      amountMinor,
-      description: `Transfer from pocket ${transferSource}`,
-      descriptionAr: `تحويل وارد من جيب ${transferSource}`,
-      status: 'posted',
-    };
-
-    setLedger((prev) => [debitEntry, creditEntry, ...prev]);
-
-    setPockets((prev) =>
-      prev.map((p) => {
-        if (p.id === transferSource) {
-          return { ...p, receivedMinor: p.receivedMinor - amountMinor };
-        }
-        if (p.id === transferDest) {
-          return { ...p, receivedMinor: p.receivedMinor + amountMinor };
-        }
-        return p;
-      })
+    transferPocketMutation.mutate(
+      { sourceId: transferSource, destId: transferDest, amountMinor },
+      {
+        onSuccess: () => {
+          setTransferModalOpen(false);
+        },
+      }
     );
-
-    setTransferModalOpen(false);
   };
 
   // Expense Workflow Steps & Approval
@@ -197,41 +138,13 @@ export function StudioWalletClient({
     expenseId: string,
     action: 'approve' | 'reject' | 'payout'
   ) => {
-    if (!isPeriodOpen) return;
-
-    setExpenses((prev) =>
-      prev.map((exp) => {
-        if (exp.id !== expenseId) return exp;
-
-        // Rule 1: Self-approval is forbidden
-        if (exp.requesterId === currentUserId) {
-          alert(t('ruleSelfApproval'));
-          return exp;
-        }
-
-        if (action === 'reject') {
-          return { ...exp, currentStep: 'draft' };
-        }
-
-        if (exp.currentStep === 'track_head') {
-          return {
-            ...exp,
-            currentStep: 'treasurer',
-            trackHeadApproved: true,
-          };
-        }
-
-        if (exp.currentStep === 'treasurer') {
-          return {
-            ...exp,
-            currentStep: 'paid',
-            treasurerApproved: true,
-          };
-        }
-
-        return exp;
-      })
-    );
+    if (!isPeriodOpen || !action) return;
+    const exp = expenses.find((item) => item.id === expenseId);
+    if (exp && exp.requesterId === currentUserId) {
+      alert(t('ruleSelfApproval'));
+      return;
+    }
+    approveExpenseMutation.mutate(expenseId);
   };
 
   const handleExpenseSubmit = (e: React.FormEvent) => {
@@ -241,24 +154,20 @@ export function StudioWalletClient({
     const amountMinor = parseEGPToPiastres(expenseAmountEgp);
     if (amountMinor <= 0) return;
 
-    const newExp: StudioExpenseRequest = {
-      id: `EXP-2026-${(expenses.length + 1).toString().padStart(3, '0')}`,
-      title: expenseTitle,
-      titleAr: expenseTitle,
-      amountMinor,
-      requesterId: 'mem-2', // Nour
-      requesterName: 'Nour El-Din Mahmoud',
-      pocketId: expensePocketId,
-      category: expenseCategory,
-      currentStep: 'track_head',
-      requiresDualApproval: amountMinor > 500000, // > 5,000 EGP requires dual signoff
-      trackHeadApproved: false,
-      treasurerApproved: false,
-    };
-
-    setExpenses((prev) => [newExp, ...prev]);
-    setExpenseModalOpen(false);
-    setExpenseTitle('');
+    submitExpenseMutation.mutate(
+      {
+        title: expenseTitle,
+        pocketId: expensePocketId,
+        category: expenseCategory,
+        amountMinor,
+      },
+      {
+        onSuccess: () => {
+          setExpenseModalOpen(false);
+          setExpenseTitle('');
+        },
+      }
+    );
   };
 
   return (

@@ -3,6 +3,14 @@
 import * as React from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Organization, StudioMember } from '@/lib/data';
+import {
+  useStudioMembersQuery,
+  useUpdateMemberRoleMutation,
+  useStudioInvitesQuery,
+  useCreateInviteMutation,
+  useRevokeInviteMutation,
+} from '@/lib/hooks/use-studio-queries';
+import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -12,6 +20,8 @@ import {
   Edit2,
   X,
   Check,
+  Mail,
+  Trash2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -27,7 +37,15 @@ export function StudioMembersClient({
   const t = useTranslations('studioMembers');
   const locale = useLocale();
 
-  const [members, setMembers] = React.useState<StudioMember[]>(initialMembers);
+  const { data: members = initialMembers } = useStudioMembersQuery(
+    activity.slug,
+    initialMembers
+  );
+  const updateRoleMutation = useUpdateMemberRoleMutation(activity.slug);
+  const { data: invites = [] } = useStudioInvitesQuery(activity.slug);
+  const createInviteMutation = useCreateInviteMutation(activity.slug);
+  const revokeInviteMutation = useRevokeInviteMutation(activity.slug);
+
   const [searchQuery, setSearchQuery] = React.useState('');
   const [selectedTrack, setSelectedTrack] = React.useState('all');
   const [selectedRole, setSelectedRole] = React.useState('all');
@@ -37,6 +55,16 @@ export function StudioMembersClient({
   const [editingMember, setEditingMember] = React.useState<StudioMember | null>(null);
   const [editRole, setEditRole] = React.useState<StudioMember['role']>('Member');
   const [editTrack, setEditTrack] = React.useState('');
+
+  // Invite Modal State (MEH-41)
+  const [inviteOpen, setInviteOpen] = React.useState(false);
+  const [inviteEmail, setInviteEmail] = React.useState('');
+  const [inviteRole, setInviteRole] = React.useState<StudioMember['role']>('Member');
+  const [inviteTrack, setInviteTrack] = React.useState(
+    activity.tracks[0]?.name || 'Web & Systems Track'
+  );
+  const [inviteError, setInviteError] = React.useState<string | null>(null);
+  const [inviteSuccess, setInviteSuccess] = React.useState(false);
 
   // Extract distinct tracks
   const tracks = React.useMemo(() => {
@@ -83,31 +111,40 @@ export function StudioMembersClient({
     e.preventDefault();
     if (!editingMember) return;
 
-    setMembers((prev) =>
-      prev.map((m) =>
-        m.id === editingMember.id
-          ? {
-              ...m,
-              role: editRole,
-              roleAr:
-                editRole === 'President'
-                  ? 'رئيس النشاط'
-                  : editRole === 'Vice-Chair'
-                  ? 'نائب الرئيس'
-                  : editRole === 'Treasurer'
-                  ? 'أمين الصندوق'
-                  : editRole === 'HR Director'
-                  ? 'مسؤول الموارد البشرية'
-                  : editRole === 'Track Head'
-                  ? 'مسؤول مسار'
-                  : 'عضو نشط',
-              track: editTrack,
-            }
-          : m
-      )
+    updateRoleMutation.mutate(
+      { memberId: editingMember.id, role: editRole, track: editTrack },
+      {
+        onSuccess: () => {
+          setEditingMember(null);
+        },
+      }
     );
-    setEditingMember(null);
   };
+
+  const handleSendInvite = (e: React.FormEvent) => {
+    e.preventDefault();
+    setInviteError(null);
+    const parsed = z.string().email(t('invalidEmail')).safeParse(inviteEmail.trim());
+    if (!parsed.success) {
+      setInviteError(parsed.error.issues[0]?.message || t('invalidEmail'));
+      return;
+    }
+    createInviteMutation.mutate(
+      { email: parsed.data, role: inviteRole, track: inviteTrack },
+      {
+        onSuccess: () => {
+          setInviteEmail('');
+          setInviteSuccess(true);
+          setTimeout(() => {
+            setInviteSuccess(false);
+            setInviteOpen(false);
+          }, 900);
+        },
+      }
+    );
+  };
+
+  const pendingInvites = invites.filter((inv) => inv.status === 'pending');
 
   return (
     <div className="p-4 md:p-6 lg:p-8 space-y-6 max-w-[1400px] mx-auto">
@@ -122,9 +159,14 @@ export function StudioMembersClient({
           </p>
         </div>
 
-        <Button variant="default" size="sm" className="h-9 min-h-[36px]">
+        <Button
+          variant="default"
+          size="sm"
+          onClick={() => setInviteOpen(true)}
+          className="h-9 min-h-[36px]"
+        >
           <Plus className="size-3.5 stroke-[1.5] me-1.5" />
-          {t('addMember')}
+          {t('inviteMember')}
         </Button>
       </div>
 
@@ -356,6 +398,155 @@ export function StudioMembersClient({
                 </Button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Pending Invites Section (MEH-41) */}
+      <div className="rounded-[10px] border border-line bg-surface p-5 shadow-token space-y-3">
+        <div className="flex items-center justify-between border-b border-line pb-2.5">
+          <h2 className="font-display text-sm font-semibold text-ink flex items-center gap-2">
+            <Mail className="size-4 stroke-[1.5] text-primary" />
+            {t('pendingInvites')}
+          </h2>
+          <span className="text-xs font-mono tabular-nums text-ink-soft">
+            {pendingInvites.length}
+          </span>
+        </div>
+
+        {pendingInvites.length === 0 ? (
+          <p className="text-xs text-ink-soft py-2">{t('noPendingInvites')}</p>
+        ) : (
+          <div className="divide-y divide-line">
+            {pendingInvites.map((inv) => (
+              <div
+                key={inv.id}
+                className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+              >
+                <div className="space-y-0.5">
+                  <div className="font-mono font-medium text-ink" dir="ltr">
+                    {inv.email}
+                  </div>
+                  <div className="text-[11px] text-ink-soft">
+                    {inv.role} &bull; {inv.track} &bull; {t('invitedBy')}: {inv.invitedBy}
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded-full text-[11px] bg-[var(--warning)]/15 text-[var(--warning)] border border-[var(--warning)]/30">
+                    {t('statusPending')}
+                  </span>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={revokeInviteMutation.isPending}
+                    onClick={() => revokeInviteMutation.mutate(inv.id)}
+                    className="h-8 min-h-[32px] text-[11px] text-[var(--danger)] hover:bg-[var(--danger)]/10"
+                  >
+                    <Trash2 className="size-3 stroke-[1.5] me-1" />
+                    {t('revokeInvite')}
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Invite Member Modal (MEH-41) */}
+      {inviteOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 backdrop-blur-[1px] p-4">
+          <div className="w-full max-w-md rounded-[12px] border border-line bg-surface p-6 shadow-token space-y-4">
+            <div className="flex items-center justify-between border-b border-line pb-3">
+              <h3 className="font-display text-base font-bold text-ink">
+                {t('inviteModalTitle')}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setInviteOpen(false)}
+                className="size-8 rounded-[6px] text-ink-soft hover:text-ink hover:bg-ivory flex items-center justify-center"
+                aria-label="Close"
+              >
+                <X className="size-4 stroke-[1.5]" />
+              </button>
+            </div>
+
+            {inviteSuccess ? (
+              <div className="py-6 text-center space-y-2">
+                <Check className="size-8 text-[var(--success)] mx-auto stroke-[1.5]" />
+                <p className="text-sm font-medium text-ink">{t('inviteSent')}</p>
+              </div>
+            ) : (
+              <form onSubmit={handleSendInvite} className="space-y-4">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-ink">{t('inviteEmail')}</label>
+                  <Input
+                    type="email"
+                    dir="ltr"
+                    value={inviteEmail}
+                    onChange={(e) => setInviteEmail(e.target.value)}
+                    placeholder={t('inviteEmailPlaceholder')}
+                    aria-describedby={inviteError ? 'invite-email-err' : undefined}
+                  />
+                  {inviteError && (
+                    <p id="invite-email-err" className="text-[11px] text-[var(--danger)]">
+                      {inviteError}
+                    </p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-ink">{t('inviteRole')}</label>
+                  <select
+                    value={inviteRole}
+                    onChange={(e) => setInviteRole(e.target.value as StudioMember['role'])}
+                    className="w-full h-10 px-3 rounded-[8px] border border-line bg-surface text-xs text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <option value="President">{t('rolePresident')}</option>
+                    <option value="Vice-Chair">{t('roleViceChair')}</option>
+                    <option value="Treasurer">{t('roleTreasurer')}</option>
+                    <option value="HR Director">{t('roleHrHead')}</option>
+                    <option value="Track Head">{t('roleTrackHead')}</option>
+                    <option value="Member">{t('roleMember')}</option>
+                  </select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-ink">{t('inviteTrack')}</label>
+                  <select
+                    value={inviteTrack}
+                    onChange={(e) => setInviteTrack(e.target.value)}
+                    className="w-full h-10 px-3 rounded-[8px] border border-line bg-surface text-xs text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    {tracks.map((tr) => (
+                      <option key={tr} value={tr}>
+                        {tr}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex items-center justify-end gap-2 pt-3 border-t border-line">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setInviteOpen(false)}
+                    className="min-h-[40px] text-xs"
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    type="submit"
+                    variant="default"
+                    disabled={createInviteMutation.isPending}
+                    className="min-h-[40px] text-xs"
+                  >
+                    <Mail className="size-3.5 stroke-[1.5] me-1.5" />
+                    {createInviteMutation.isPending ? t('sendingInvite') : t('sendInvite')}
+                  </Button>
+                </div>
+              </form>
+            )}
           </div>
         </div>
       )}

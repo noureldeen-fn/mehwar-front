@@ -3,6 +3,11 @@
 import * as React from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Organization, StudioTask } from '@/lib/data';
+import {
+  useStudioTasksQuery,
+  useCreateTaskMutation,
+  useUpdateTaskStatusMutation,
+} from '@/lib/hooks/use-studio-queries';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -28,7 +33,13 @@ export function StudioTasksClient({
   const t = useTranslations('studioTasks');
   const locale = useLocale();
 
-  const [tasks, setTasks] = React.useState<StudioTask[]>(initialTasks);
+  const { data: tasks = initialTasks } = useStudioTasksQuery(
+    activity.slug,
+    initialTasks
+  );
+  const createTaskMutation = useCreateTaskMutation(activity.slug);
+  const updateTaskStatusMutation = useUpdateTaskStatusMutation(activity.slug);
+
   const [viewMode, setViewMode] = React.useState<'board' | 'list'>('board');
   const [filterTrack, setFilterTrack] = React.useState('all');
   const [showAddModal, setShowAddModal] = React.useState(false);
@@ -60,31 +71,28 @@ export function StudioTasksClient({
   ];
 
   const handleMoveTaskStatus = (taskId: string, newStatus: StudioTask['status']) => {
-    setTasks((prev) =>
-      prev.map((tk) => (tk.id === taskId ? { ...tk, status: newStatus } : tk))
-    );
+    updateTaskStatusMutation.mutate({ taskId, status: newStatus });
   };
 
   const handleAddTaskSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTitle) return;
 
-    const newTask: StudioTask = {
-      id: `task-${Date.now()}`,
-      title: newTitle,
-      titleAr: newTitle,
-      track: newTrack,
-      trackAr: newTrack,
-      status: 'backlog',
-      priority: newPriority,
-      assigneeName: newAssignee,
-      dueDate: newDueDate,
-      isOverdue: false,
-    };
-
-    setTasks((prev) => [newTask, ...prev]);
-    setShowAddModal(false);
-    setNewTitle('');
+    createTaskMutation.mutate(
+      {
+        title: newTitle,
+        track: newTrack,
+        assigneeName: newAssignee,
+        priority: newPriority,
+        dueDate: newDueDate,
+      },
+      {
+        onSuccess: () => {
+          setShowAddModal(false);
+          setNewTitle('');
+        },
+      }
+    );
   };
 
   return (

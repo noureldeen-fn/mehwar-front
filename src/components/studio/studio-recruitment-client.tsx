@@ -3,6 +3,10 @@
 import * as React from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Organization, StudioApplicant } from '@/lib/data';
+import {
+  useStudioApplicantsQuery,
+  useUpdateApplicantStageMutation,
+} from '@/lib/hooks/use-studio-queries';
 import { Button } from '@/components/ui/button';
 import {
   Star,
@@ -22,7 +26,11 @@ export function StudioRecruitmentClient({
   const t = useTranslations('studioRecruitment');
   const locale = useLocale();
 
-  const [applicants, setApplicants] = React.useState<StudioApplicant[]>(initialApplicants);
+  const { data: applicants = initialApplicants } = useStudioApplicantsQuery(
+    activity.slug,
+    initialApplicants
+  );
+  const updateStageMutation = useUpdateApplicantStageMutation(activity.slug);
   const [selectedTrack, setSelectedTrack] = React.useState('all');
 
   const stages: Array<{ id: StudioApplicant['stage']; label: string }> = [
@@ -33,9 +41,7 @@ export function StudioRecruitmentClient({
   ];
 
   const handleMoveStage = (applicantId: string, newStage: StudioApplicant['stage']) => {
-    setApplicants((prev) =>
-      prev.map((app) => (app.id === applicantId ? { ...app, stage: newStage } : app))
-    );
+    updateStageMutation.mutate({ applicantId, stage: newStage });
   };
 
   const filteredApplicants = React.useMemo(() => {

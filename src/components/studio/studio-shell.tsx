@@ -222,6 +222,15 @@ export function StudioShell({ children, activitySlug: explicitActivity }: Studio
                       )}
                     </button>
                   ))}
+                  <div className="border-t border-line pt-1 mt-1">
+                    <Link
+                      href="/studio/new"
+                      onClick={() => setOrgMenuOpen(false)}
+                      className="w-full text-start px-2 py-1.5 rounded-[6px] text-xs font-medium text-primary hover:bg-ivory flex items-center gap-1.5"
+                    >
+                      <span>+ {locale === 'ar' ? 'إنشاء نشاط جديد' : 'Create New Activity'}</span>
+                    </Link>
+                  </div>
                 </div>
               )}
             </div>

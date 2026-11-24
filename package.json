@@ -7,6 +7,7 @@
     "build": "NODE_OPTIONS='--experimental-require-module' next build",
     "start": "NODE_OPTIONS='--experimental-require-module' next start",
     "lint": "eslint",
+    "api:generate": "openapi-typescript http://localhost:5000/swagger/v1/swagger.json -o src/lib/api-types.generated.ts",
     "postinstall": "node scripts/patch-tailwind.js"
   },
   "dependencies": {
@@ -40,6 +41,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
+    "openapi-typescript": "^7.13.0",
     "postcss": "^8.5.32",
     "tailwindcss": "^4",
     "typescript": "^5.9.3"

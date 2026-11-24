@@ -804,7 +804,23 @@
     "statusActive": "نشط",
     "statusSuspended": "موقوف مؤقتاً",
     "statusAlumni": "خريج سابق",
-    "emptyMembers": "لا يوجد أعضاء مطابقون لمعايير التصفية المختارة"
+    "emptyMembers": "لا يوجد أعضاء مطابقون لمعايير التصفية المختارة",
+    "inviteMember": "دعوة عضو جديد",
+    "inviteModalTitle": "إرسال دعوة انضمام للاستوديو",
+    "inviteEmail": "البريد الإلكتروني الجامعي",
+    "inviteEmailPlaceholder": "student@eng.cu.edu.eg",
+    "inviteRole": "الدور المقترح",
+    "inviteTrack": "المسار / اللجنة",
+    "sendInvite": "إرسال الدعوة",
+    "sendingInvite": "جار الإرسال...",
+    "pendingInvites": "الدعوات المعلقة",
+    "revokeInvite": "سحب الدعوة",
+    "inviteSent": "تم إرسال الدعوة بنجاح",
+    "noPendingInvites": "لا توجد دعوات معلقة حالياً",
+    "invitedBy": "تمت الدعوة بواسطة",
+    "statusPending": "معلقة",
+    "statusRevoked": "مسحوبة",
+    "invalidEmail": "يرجى إدخال بريد إلكتروني صحيح"
   },
   "studioSessions": {
     "title": "الجلسات وتسجيل الحضور بالرمز المباشر",
@@ -827,7 +843,20 @@
     "rateLabel": "نسبة الحضور المحتسبة",
     "rateFormula": "المعادلة = (الحاضرون + 0.5 * المتأخرون) / الإجمالي المتوقع",
     "closeProjector": "إغلاق وضع العرض",
-    "sessionCreated": "تمت جدولة الجلسة بنجاح"
+    "sessionCreated": "تمت جدولة الجلسة بنجاح",
+    "openScanner": "ماسح الحضور (QR)",
+    "scannerTitle": "ماسح تسجيل حضور الجلسة",
+    "scannerSubtitle": "امسح رمز العضو عبر الكاميرا أو أدخل الرقم الجامعي يدوياً كبديل فوري",
+    "requestCamera": "تشغيل الكاميرا",
+    "stopCamera": "إيقاف الكاميرا",
+    "cameraActive": "الكاميرا نشطة وجاهزة للمسح",
+    "cameraPermissionDenied": "تم رفض صلاحية الكاميرا أو الجهاز لا يدعمها. استخدم الإدخال اليدوي أدناه.",
+    "manualCodeLabel": "إدخال يدوي (الرقم الجامعي أو رمز العضو)",
+    "manualCodePlaceholder": "مثال: 20230881 أو mem-2",
+    "verifyCode": "تسجيل الحضور",
+    "scanSuccess": "تم تسجيل حضور {name} بنجاح",
+    "scanAlready": "العضو {name} مسجل حضوره مسبقاً في هذه الجلسة",
+    "scanInvalid": "الرمز أو الرقم الجامعي غير مسجل في قائمة أعضاء النشاط"
   },
   "studioTasks": {
     "title": "المهام التشغيلية",
@@ -1015,5 +1044,28 @@
     "flagDirectTransfers": "التحويلات الرقمية المباشرة عبر إنستاباي",
     "aiBudgetSpent": "استهلاك الشهر الحالي للذكاء الاصطناعي: {spent} من السقف المحدد: {cap}",
     "alertsNone": "صفر فروقات في المطابقة المحاسبية عبر جميع المحافظ الطلابية المسجلة بالمنصة"
+  },
+  "studioCreate": {
+    "title": "إنشاء نشاط طلابي جديد",
+    "subtitle": "سجّل كيانك الطلابي في منصة Masar لبدء إدارة الأعضاء والجلسات والمحفظة المالية",
+    "fieldNameEn": "اسم النشاط (بالإنجليزية)",
+    "fieldNameEnPlaceholder": "مثال: IEEE Cairo Student Branch",
+    "fieldNameAr": "اسم النشاط (بالعربية)",
+    "fieldNameArPlaceholder": "مثال: فرع IEEE الطلابي - جامعة القاهرة",
+    "fieldSlug": "المعرف الفريد (Slug)",
+    "fieldSlugPlaceholder": "ieee-cairo-branch",
+    "fieldUniversity": "الجامعة",
+    "fieldCategory": "التصنيف / المجال",
+    "fieldDescEn": "نبذة تعريفية (بالإنجليزية)",
+    "fieldDescAr": "نبذة تعريفية (بالعربية)",
+    "submitButton": "إنشاء النشاط وفتح الاستوديو",
+    "submitting": "جار إنشاء النشاط...",
+    "backToStudio": "العودة إلى الاستوديو",
+    "createNewActivity": "إنشاء نشاط جديد",
+    "errors": {
+      "nameRequired": "الاسم مطلوب (3 أحرف على الأقل)",
+      "slugInvalid": "المعرف يجب أن يحتوي على حروف إنجليزية صغيرة وأرقام وشرطات فقط",
+      "descRequired": "النبذة التعريفية مطلوبة (10 أحرف على الأقل)"
+    }
   }
 }

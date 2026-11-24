@@ -3,6 +3,11 @@
 import * as React from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Organization, EventItem } from '@/lib/data';
+import {
+  useEventRegistrantsQuery,
+  useCheckInTicketMutation,
+} from '@/lib/hooks/use-studio-queries';
+import type { EventRegistrant } from '@/lib/services/studio-service';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -14,16 +19,6 @@ import {
   Check,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-interface Registrant {
-  id: string;
-  name: string;
-  university: string;
-  ticketId: string;
-  seat: string;
-  status: 'confirmed' | 'attended';
-  checkInTime?: string;
-}
 
 interface StudioEventsClientProps {
   activity: Organization;
@@ -42,75 +37,23 @@ export function StudioEventsClient({
   const [scannedTicketId, setScannedTicketId] = React.useState('');
   const [scanResult, setScanResult] = React.useState<{
     status: 'success' | 'already' | 'invalid';
-    attendee?: Registrant;
+    attendee?: EventRegistrant;
   } | null>(null);
 
-  // Registrants roster state for the active event
-  const [registrants, setRegistrants] = React.useState<Registrant[]>([
-    {
-      id: 'reg-1',
-      name: 'Nour El-Din Mahmoud',
-      university: 'Cairo University',
-      ticketId: 'MHW-TKT-0941',
-      seat: 'Zone A - Seat 12',
-      status: 'confirmed',
-    },
-    {
-      id: 'reg-2',
-      name: 'Seif El-Din Osman',
-      university: 'Ain Shams University',
-      ticketId: 'MHW-TKT-1182',
-      seat: 'Zone B - Seat 04',
-      status: 'confirmed',
-    },
-    {
-      id: 'reg-3',
-      name: 'Laila Mostafa Radwan',
-      university: 'AUC',
-      ticketId: 'MHW-TKT-0419',
-      seat: 'Zone A - Seat 22',
-      status: 'attended',
-      checkInTime: '10:14 AM',
-    },
-    {
-      id: 'reg-4',
-      name: 'Ahmed Hesham Galal',
-      university: 'Cairo University',
-      ticketId: 'MHW-TKT-2004',
-      seat: 'Zone C - Seat 08',
-      status: 'confirmed',
-    },
-  ]);
+  const { data: registrants = [] } = useEventRegistrantsQuery(
+    activity.slug,
+    activeEvent?.id || 'default'
+  );
+  const checkInMutation = useCheckInTicketMutation(
+    activity.slug,
+    activeEvent?.id || 'default'
+  );
 
   const handleManualCheckIn = (ticketId: string) => {
-    const found = registrants.find((r) => r.ticketId === ticketId);
-    if (!found) {
-      setScanResult({ status: 'invalid' });
-      return;
-    }
-
-    if (found.status === 'attended') {
-      setScanResult({ status: 'already', attendee: found });
-      return;
-    }
-
-    // Success check-in
-    const nowTime = new Date().toLocaleTimeString('en-US', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-
-    setRegistrants((prev) =>
-      prev.map((r) =>
-        r.ticketId === ticketId
-          ? { ...r, status: 'attended', checkInTime: nowTime }
-          : r
-      )
-    );
-
-    setScanResult({
-      status: 'success',
-      attendee: { ...found, status: 'attended', checkInTime: nowTime },
+    checkInMutation.mutate(ticketId, {
+      onSuccess: (res) => {
+        setScanResult(res);
+      },
     });
   };
 

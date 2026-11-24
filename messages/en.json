@@ -804,7 +804,23 @@
     "statusActive": "Active",
     "statusSuspended": "Suspended",
     "statusAlumni": "Alumni",
-    "emptyMembers": "No members match the selected filter criteria"
+    "emptyMembers": "No members match the selected filter criteria",
+    "inviteMember": "Invite Member",
+    "inviteModalTitle": "Send Studio Invitation",
+    "inviteEmail": "University Email",
+    "inviteEmailPlaceholder": "student@eng.cu.edu.eg",
+    "inviteRole": "Assigned Role",
+    "inviteTrack": "Track / Committee",
+    "sendInvite": "Send Invite",
+    "sendingInvite": "Sending...",
+    "pendingInvites": "Pending Invitations",
+    "revokeInvite": "Revoke",
+    "inviteSent": "Invitation sent successfully",
+    "noPendingInvites": "No pending invitations at this time",
+    "invitedBy": "Invited by",
+    "statusPending": "Pending",
+    "statusRevoked": "Revoked",
+    "invalidEmail": "Please enter a valid email address"
   },
   "studioSessions": {
     "title": "Sessions & QR Attendance",
@@ -827,7 +843,20 @@
     "rateLabel": "Computed Rate",
     "rateFormula": "Rate = (Present + 0.5 * Late) / Expected",
     "closeProjector": "Exit Projection",
-    "sessionCreated": "Session scheduled successfully"
+    "sessionCreated": "Session scheduled successfully",
+    "openScanner": "QR Check-in Scanner",
+    "scannerTitle": "Session Attendance QR Scanner",
+    "scannerSubtitle": "Scan a member QR badge via camera or enter Student ID manually as fallback",
+    "requestCamera": "Enable Camera",
+    "stopCamera": "Stop Camera",
+    "cameraActive": "Camera active and ready to scan",
+    "cameraPermissionDenied": "Camera permission denied or unavailable on this device. Use manual fallback below.",
+    "manualCodeLabel": "Manual Fallback (Student ID or Member Code)",
+    "manualCodePlaceholder": "e.g. 20230881 or mem-2",
+    "verifyCode": "Check In",
+    "scanSuccess": "{name} checked in as Present",
+    "scanAlready": "{name} is already marked Present for this session",
+    "scanInvalid": "Code or Student ID not recognized in this activity roster"
   },
   "studioTasks": {
     "title": "Operational Tasks",
@@ -1015,5 +1044,28 @@
     "flagDirectTransfers": "Direct InstaPay Digital Payouts",
     "aiBudgetSpent": "Current Month AI Consumption: {spent} / Cap: {cap}",
     "alertsNone": "Zero ledger reconciliation anomalies detected across all registered campus wallets"
+  },
+  "studioCreate": {
+    "title": "Create New Student Activity",
+    "subtitle": "Register your collegiate society on Masar to manage members, sessions, and finances",
+    "fieldNameEn": "Activity Name (English)",
+    "fieldNameEnPlaceholder": "e.g. IEEE Cairo Student Branch",
+    "fieldNameAr": "Activity Name (Arabic)",
+    "fieldNameArPlaceholder": "e.g. فرع IEEE الطلابي - جامعة القاهرة",
+    "fieldSlug": "Unique URL Slug",
+    "fieldSlugPlaceholder": "ieee-cairo-branch",
+    "fieldUniversity": "University",
+    "fieldCategory": "Category / Field",
+    "fieldDescEn": "Short Description (English)",
+    "fieldDescAr": "Short Description (Arabic)",
+    "submitButton": "Create Activity & Launch Studio",
+    "submitting": "Creating activity...",
+    "backToStudio": "Back to Studio",
+    "createNewActivity": "Create New Activity",
+    "errors": {
+      "nameRequired": "Name is required (at least 3 characters)",
+      "slugInvalid": "Slug must contain lowercase letters, numbers, and hyphens only",
+      "descRequired": "Description is required (at least 10 characters)"
+    }
   }
 }

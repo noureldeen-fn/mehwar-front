@@ -4,6 +4,13 @@ import * as React from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import QRCode from 'qrcode';
 import { Organization, StudioSession, StudioMember } from '@/lib/data';
+import {
+  useStudioSessionsQuery,
+  useCreateSessionMutation,
+  useSessionRosterQuery,
+  useMarkSessionAttendanceMutation,
+  useScanSessionAttendanceMutation,
+} from '@/lib/hooks/use-studio-queries';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -12,6 +19,11 @@ import {
   X,
   Check,
   Maximize2,
+  Camera,
+  CameraOff,
+  CheckCircle2,
+  AlertTriangle,
+  XCircle,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -29,11 +41,44 @@ export function StudioSessionsClient({
   const t = useTranslations('studioSessions');
   const locale = useLocale();
 
-  const [sessions, setSessions] = React.useState<StudioSession[]>(initialSessions);
-  const [activeSession, setActiveSession] = React.useState<StudioSession>(initialSessions[0]);
+  const { data: sessions = initialSessions } = useStudioSessionsQuery(
+    activity.slug,
+    initialSessions
+  );
+  const [selectedSessionId, setSelectedSessionId] = React.useState<string>(
+    initialSessions[0]?.id || ''
+  );
+  const activeSession =
+    sessions.find((s) => s.id === selectedSessionId) || sessions[0];
+
+  const createSessionMutation = useCreateSessionMutation(activity.slug);
+  const { data: rosterStatus = {} } = useSessionRosterQuery(
+    activity.slug,
+    activeSession?.id || ''
+  );
+  const markAttendanceMutation = useMarkSessionAttendanceMutation(
+    activity.slug,
+    activeSession?.id || ''
+  );
+  const scanAttendanceMutation = useScanSessionAttendanceMutation(
+    activity.slug,
+    activeSession?.id || ''
+  );
+
   const [projectorOpen, setProjectorOpen] = React.useState(false);
   const [projectorQrUri, setProjectorQrUri] = React.useState<string>('');
   const [showScheduleModal, setShowScheduleModal] = React.useState(false);
+
+  // QR Scanner Modal State (MEH-42)
+  const [scannerOpen, setScannerOpen] = React.useState(false);
+  const [cameraState, setCameraState] = React.useState<'idle' | 'active' | 'denied'>('idle');
+  const [manualCode, setManualCode] = React.useState('');
+  const [scanFeedback, setScanFeedback] = React.useState<{
+    type: 'success' | 'already' | 'invalid';
+    memberName?: string;
+  } | null>(null);
+  const videoRef = React.useRef<HTMLVideoElement | null>(null);
+  const streamRef = React.useRef<MediaStream | null>(null);
 
   // Dynamic Session Form
   const [newTopic, setNewTopic] = React.useState('');
@@ -43,15 +88,69 @@ export function StudioSessionsClient({
   const [newVenue, setNewVenue] = React.useState('Room 204, Campus Building');
   const [newExpected, setNewExpected] = React.useState(35);
 
-  // Attendance Roster state for active session: memberId -> 'present' | 'late' | 'absent'
-  const [rosterStatus, setRosterStatus] = React.useState<Record<string, 'present' | 'late' | 'absent'>>({
-    'mem-1': 'present',
-    'mem-2': 'present',
-    'mem-3': 'present',
-    'mem-4': 'late',
-    'mem-5': 'present',
-    'mem-6': 'absent',
-  });
+  const stopCamera = React.useCallback(() => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((tr) => tr.stop());
+      streamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+    setCameraState('idle');
+  }, []);
+
+  React.useEffect(() => {
+    return () => {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((tr) => tr.stop());
+        streamRef.current = null;
+      }
+    };
+  }, []);
+
+  const handleCloseScanner = () => {
+    stopCamera();
+    setScanFeedback(null);
+    setManualCode('');
+    setScannerOpen(false);
+  };
+
+  const handleEnableCamera = async () => {
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
+      setCameraState('denied');
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'environment' },
+      });
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+      }
+      setCameraState('active');
+    } catch {
+      setCameraState('denied');
+    }
+  };
+
+  const handleManualScanSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!manualCode.trim()) return;
+    scanAttendanceMutation.mutate(manualCode.trim(), {
+      onSuccess: (res) => {
+        const name = locale === 'ar' ? res.member.nameAr : res.member.name;
+        setScanFeedback({
+          type: res.status === 'present' ? 'success' : 'already',
+          memberName: name,
+        });
+        setManualCode('');
+      },
+      onError: () => {
+        setScanFeedback({ type: 'invalid' });
+      },
+    });
+  };
 
   // Calculate live computed attendance rate
   const counts = React.useMemo(() => {
@@ -85,34 +184,30 @@ export function StudioSessionsClient({
   }, [activeSession]);
 
   const handleSetStatus = (memberId: string, status: 'present' | 'late' | 'absent') => {
-    setRosterStatus((prev) => ({ ...prev, [memberId]: status }));
+    markAttendanceMutation.mutate({ memberId, status });
   };
 
   const handleScheduleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTopic) return;
 
-    const newSes: StudioSession = {
-      id: `ses-${Date.now()}`,
-      topic: newTopic,
-      topicAr: newTopic,
-      track: newTrack,
-      trackAr: newTrack,
-      date: newDate,
-      time: newTime,
-      venue: newVenue,
-      expectedAttendees: Number(newExpected) || 30,
-      presentCount: 0,
-      lateCount: 0,
-      absentCount: 0,
-      status: 'scheduled',
-      qrPayload: `https://masar.edu/attend/ses-${Date.now()}`,
-    };
-
-    setSessions((prev) => [newSes, ...prev]);
-    setActiveSession(newSes);
-    setShowScheduleModal(false);
-    setNewTopic('');
+    createSessionMutation.mutate(
+      {
+        topic: newTopic,
+        track: newTrack,
+        date: newDate,
+        time: newTime,
+        venue: newVenue,
+        expectedAttendees: Number(newExpected) || 30,
+      },
+      {
+        onSuccess: (created) => {
+          setSelectedSessionId(created.id);
+          setShowScheduleModal(false);
+          setNewTopic('');
+        },
+      }
+    );
   };
 
   return (
@@ -129,6 +224,16 @@ export function StudioSessionsClient({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => setScannerOpen(true)}
+            className="h-9 min-h-[36px]"
+          >
+            <QrCode className="size-3.5 stroke-[1.5] me-1.5" />
+            {t('openScanner')}
+          </Button>
           <Button
             type="button"
             variant="outline"
@@ -165,7 +270,7 @@ export function StudioSessionsClient({
               <button
                 key={ses.id}
                 type="button"
-                onClick={() => setActiveSession(ses)}
+                onClick={() => setSelectedSessionId(ses.id)}
                 className={cn(
                   'w-full text-start p-4 rounded-[10px] border transition-colors shadow-token cursor-pointer space-y-2',
                   activeSession.id === ses.id
@@ -492,6 +597,125 @@ export function StudioSessionsClient({
                 </Button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* QR Attendance Scanner Modal (MEH-42) */}
+      {scannerOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 backdrop-blur-[1px] p-4">
+          <div className="w-full max-w-md rounded-[12px] border border-line bg-surface p-6 shadow-token space-y-4">
+            <div className="flex items-center justify-between border-b border-line pb-3">
+              <div>
+                <h3 className="font-display text-base font-bold text-ink">
+                  {t('scannerTitle')}
+                </h3>
+                <p className="text-[11px] text-ink-soft mt-0.5">{t('scannerSubtitle')}</p>
+              </div>
+              <button
+                type="button"
+                onClick={handleCloseScanner}
+                className="size-8 rounded-[6px] text-ink-soft hover:text-ink hover:bg-ivory flex items-center justify-center shrink-0"
+                aria-label="Close"
+              >
+                <X className="size-4 stroke-[1.5]" />
+              </button>
+            </div>
+
+            {/* Camera Viewfinder / Permission State */}
+            <div className="rounded-[10px] border border-line bg-ivory/60 p-4 text-center space-y-3">
+              {cameraState === 'active' ? (
+                <div className="space-y-2.5">
+                  <div className="relative rounded-[8px] overflow-hidden border border-line bg-ink aspect-video flex items-center justify-center">
+                    <video
+                      ref={videoRef}
+                      autoPlay
+                      playsInline
+                      muted
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-[var(--success)] font-medium">{t('cameraActive')}</span>
+                    <Button type="button" variant="outline" size="sm" onClick={stopCamera}>
+                      <CameraOff className="size-3.5 stroke-[1.5] me-1.5" />
+                      {t('stopCamera')}
+                    </Button>
+                  </div>
+                </div>
+              ) : cameraState === 'denied' ? (
+                <div className="py-4 space-y-2">
+                  <CameraOff className="size-7 text-[var(--warning)] mx-auto stroke-[1.5]" />
+                  <p className="text-xs text-ink-soft leading-relaxed">
+                    {t('cameraPermissionDenied')}
+                  </p>
+                </div>
+              ) : (
+                <div className="py-4 space-y-3">
+                  <Camera className="size-7 text-ink-soft mx-auto stroke-[1.5]" />
+                  <Button type="button" variant="outline" size="sm" onClick={handleEnableCamera}>
+                    <Camera className="size-3.5 stroke-[1.5] me-1.5" />
+                    {t('requestCamera')}
+                  </Button>
+                </div>
+              )}
+            </div>
+
+            {/* Manual Code Fallback */}
+            <form onSubmit={handleManualScanSubmit} className="space-y-2.5 pt-2 border-t border-line">
+              <label className="text-xs font-semibold text-ink">{t('manualCodeLabel')}</label>
+              <div className="flex items-center gap-2">
+                <Input
+                  dir="ltr"
+                  value={manualCode}
+                  onChange={(e) => setManualCode(e.target.value)}
+                  placeholder={t('manualCodePlaceholder')}
+                  className="font-mono text-xs h-10"
+                />
+                <Button
+                  type="submit"
+                  variant="default"
+                  disabled={scanAttendanceMutation.isPending}
+                  className="h-10 shrink-0 text-xs"
+                >
+                  {t('verifyCode')}
+                </Button>
+              </div>
+            </form>
+
+            {scanFeedback && (
+              <div
+                role="status"
+                className={cn(
+                  'rounded-[8px] border p-3 text-xs flex items-center gap-2',
+                  scanFeedback.type === 'success' &&
+                    'border-[var(--success)]/30 bg-[var(--success)]/10 text-[var(--success)]',
+                  scanFeedback.type === 'already' &&
+                    'border-[var(--warning)]/30 bg-[var(--warning)]/10 text-[var(--warning)]',
+                  scanFeedback.type === 'invalid' &&
+                    'border-[var(--danger)]/30 bg-[var(--danger)]/10 text-[var(--danger)]'
+                )}
+              >
+                {scanFeedback.type === 'success' && (
+                  <>
+                    <CheckCircle2 className="size-4 shrink-0 stroke-[1.5]" />
+                    <span>{t('scanSuccess', { name: scanFeedback.memberName || '' })}</span>
+                  </>
+                )}
+                {scanFeedback.type === 'already' && (
+                  <>
+                    <AlertTriangle className="size-4 shrink-0 stroke-[1.5]" />
+                    <span>{t('scanAlready', { name: scanFeedback.memberName || '' })}</span>
+                  </>
+                )}
+                {scanFeedback.type === 'invalid' && (
+                  <>
+                    <XCircle className="size-4 shrink-0 stroke-[1.5]" />
+                    <span>{t('scanInvalid')}</span>
+                  </>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}

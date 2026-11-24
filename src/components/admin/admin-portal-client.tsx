@@ -7,6 +7,12 @@ import {
   BuildingPlacement,
   MAP_PLACEMENTS,
 } from '@/lib/data';
+import {
+  useAdminPortalQuery,
+  useAdminVerificationMutation,
+  useAdminFlagsMutation,
+  useAdminPlacementMutation,
+} from '@/lib/hooks/use-studio-queries';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { VerifiedBadge } from '@/components/ui/verified-badge';
@@ -31,37 +37,49 @@ export function AdminPortalClient({
   const t = useTranslations('adminPortal');
   const locale = useLocale();
 
-  // Verification Queue State
-  const [queue, setQueue] = React.useState<AdminVerificationItem[]>(initialVerificationQueue);
+  const { data: adminData } = useAdminPortalQuery();
+  const verificationMutation = useAdminVerificationMutation();
+  const flagsMutation = useAdminFlagsMutation();
+  const placementMutation = useAdminPlacementMutation();
 
-  // Map Placements Editor State
-  const [placements] = React.useState<BuildingPlacement[]>(MAP_PLACEMENTS);
-  const [selectedPlacement, setSelectedPlacement] = React.useState<BuildingPlacement>(MAP_PLACEMENTS[0]);
-  const [placementSaved, setPlacementSaved] = React.useState(false);
-
-  // Feature Flags State
-  const [flags, setFlags] = React.useState({
+  const queue = adminData?.queue ?? initialVerificationQueue;
+  const placements = adminData?.placements ?? MAP_PLACEMENTS;
+  const flags = adminData?.flags ?? {
     liveScanner: true,
     aiMatching: true,
     directTransfers: false,
-  });
+  };
+
+  const [selectedPlacement, setSelectedPlacement] = React.useState<BuildingPlacement>(
+    MAP_PLACEMENTS[0]
+  );
+  const [placementSaved, setPlacementSaved] = React.useState(false);
+
+  const setFlags = (
+    updater:
+      | typeof flags
+      | ((prev: typeof flags) => typeof flags)
+  ) => {
+    const next = typeof updater === 'function' ? updater(flags) : updater;
+    flagsMutation.mutate(next);
+  };
 
   const handleApproveVerification = (id: string) => {
-    setQueue((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, status: 'approved' as const } : item))
-    );
+    verificationMutation.mutate({ id, status: 'approved' });
   };
 
   const handleRejectVerification = (id: string) => {
-    setQueue((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, status: 'rejected' as const } : item))
-    );
+    verificationMutation.mutate({ id, status: 'rejected' });
   };
 
   const handleSavePlacement = (e: React.FormEvent) => {
     e.preventDefault();
-    setPlacementSaved(true);
-    setTimeout(() => setPlacementSaved(false), 2000);
+    placementMutation.mutate(selectedPlacement, {
+      onSuccess: () => {
+        setPlacementSaved(true);
+        setTimeout(() => setPlacementSaved(false), 2000);
+      },
+    });
   };
 
   return (
