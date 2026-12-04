@@ -24,22 +24,7 @@ export function StudioAnnouncementsClient({ activity }: StudioAnnouncementsClien
 
   const [message, setMessage] = React.useState('');
   const [targetAudience, setTargetAudience] = React.useState('All Members');
-  const [broadcasts, setBroadcasts] = React.useState<BroadcastRecord[]>([
-    {
-      id: 'b-1',
-      body: 'Reminder: Tomorrow is the distributed systems technical session in Hall 3101 at 14:00 sharp. Attendance is verified via Masar QR.',
-      target: 'All Activity Members',
-      sentAt: '2026-11-06 18:30',
-      sender: 'Karim Khaled (President)',
-    },
-    {
-      id: 'b-2',
-      body: 'Executive Board urgent sync: Reviewing corporate sponsorship contracts this Thursday at 19:00.',
-      target: 'Executive Board Only',
-      sentAt: '2026-11-04 12:15',
-      sender: 'Salma Tarek (Treasurer)',
-    },
-  ]);
+  const [broadcasts, setBroadcasts] = React.useState<BroadcastRecord[]>([]);
 
   const handleSendBroadcast = (e: React.FormEvent) => {
     e.preventDefault();

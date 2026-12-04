@@ -165,7 +165,22 @@ export function StudioOverviewClient({
           </div>
 
           <div className="space-y-3">
-            {sessions.map((session) => (
+            {sessions.length === 0 ? (
+              <div className="rounded-[10px] border border-dashed border-line bg-ivory/40 p-6 text-center space-y-2">
+                <p className="text-xs text-ink-soft">
+                  {locale === 'ar'
+                    ? 'لا توجد جلسات مجدولة حالياً.'
+                    : 'No upcoming sessions scheduled yet.'}
+                </p>
+                <Button asChild variant="outline" size="sm" className="h-8 text-xs">
+                  <Link href={`/studio/${activity.slug}/sessions`}>
+                    <Plus className="size-3.5 stroke-[1.5] me-1" />
+                    {t('scheduleSession')}
+                  </Link>
+                </Button>
+              </div>
+            ) : (
+              sessions.map((session) => (
               <div
                 key={session.id}
                 className="p-3.5 rounded-[8px] border border-line bg-ivory/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -191,7 +206,8 @@ export function StudioOverviewClient({
                   </Link>
                 </Button>
               </div>
-            ))}
+            ))
+            )}
           </div>
         </section>
 
@@ -215,40 +231,18 @@ export function StudioOverviewClient({
             </Button>
           </div>
 
-          <div className="p-4 rounded-[10px] border border-line bg-ivory/50 space-y-3">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <div className="font-semibold text-ink text-sm">
-                  Annual Engineering & Industrial Summit 2026
-                </div>
-                <div className="text-xs text-ink-soft font-mono tabular-nums mt-0.5">
-                  Dec 05, 2026 &bull; Faculty of Engineering Auditorium
-                </div>
-              </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-primary/10 text-primary border border-primary/20">
-                Live Registrations
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
-              <div className="p-2.5 rounded-[6px] border border-line bg-surface">
-                <div className="text-ink-soft text-[11px]">Passes Issued</div>
-                <div className="font-mono font-bold text-ink text-base tabular-nums">480 / 500</div>
-              </div>
-              <div className="p-2.5 rounded-[6px] border border-line bg-surface">
-                <div className="text-ink-soft text-[11px]">Remaining Seats</div>
-                <div className="font-mono font-bold text-primary text-base tabular-nums">20</div>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <Button asChild variant="default" size="sm" className="w-full h-9 min-h-[36px]">
-                <Link href={`/studio/${activity.slug}/events`}>
-                  <QrCode className="size-3.5 stroke-[1.5] me-1.5" />
-                  {t('launchScanner')}
-                </Link>
-              </Button>
-            </div>
+          <div className="rounded-[10px] border border-dashed border-line bg-ivory/40 p-6 text-center space-y-3">
+            <p className="text-xs text-ink-soft">
+              {locale === 'ar'
+                ? 'لا توجد فعاليات نشطة حالياً.'
+                : 'No active events registered yet.'}
+            </p>
+            <Button asChild variant="outline" size="sm" className="h-8 text-xs">
+              <Link href={`/studio/${activity.slug}/events`}>
+                <QrCode className="size-3.5 stroke-[1.5] me-1.5" />
+                {t('launchScanner')}
+              </Link>
+            </Button>
           </div>
         </section>
 

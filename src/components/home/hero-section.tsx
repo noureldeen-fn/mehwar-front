@@ -94,7 +94,7 @@ export function HeroSection() {
           return (
             <div
               key={idx}
-              className="rounded-[12px] border border-line bg-surface p-5 shadow-token text-start space-y-2 transition-colors hover:border-line"
+              className="rounded-[12px] border border-line bg-surface p-5 shadow-token text-start space-y-2 transition-colors duration-150 hover:border-ink-soft/30"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-ink-soft">

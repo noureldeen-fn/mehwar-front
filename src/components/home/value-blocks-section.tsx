@@ -41,7 +41,7 @@ export function ValueBlocksSection() {
     {
       id: 'universities',
       icon: Building,
-      badgeColor: 'text-[var(--brass)] bg-[var(--brass)]/10 border-[var(--brass)]/20',
+      badgeColor: 'text-[var(--brass-text)] bg-[var(--brass)]/10 border-[var(--brass)]/20',
       title: t('valueBlockUniversitiesTitle'),
       description: t('valueBlockUniversitiesDesc'),
       features: [
@@ -66,7 +66,7 @@ export function ValueBlocksSection() {
           return (
             <div
               key={block.id}
-              className="flex flex-col justify-between rounded-[16px] border border-line bg-surface p-6 sm:p-8 shadow-token space-y-6 hover:border-line transition-colors"
+              className="flex flex-col justify-between rounded-[16px] border border-line bg-surface p-6 sm:p-8 shadow-token space-y-6 hover:border-ink-soft/30 transition-colors duration-150"
             >
               <div className="space-y-4 text-start">
                 <div

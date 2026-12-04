@@ -356,16 +356,16 @@ export function AdminPortalClient({
             <div className="p-3.5 rounded-[8px] border border-line bg-ivory/50 space-y-2">
               <div className="flex items-center justify-between font-semibold text-ink">
                 <span>{t('aiSpendCap')}</span>
-                <span className="font-mono text-primary tabular-nums">$142 / $500</span>
+                <span className="font-mono text-primary tabular-nums">$0 / $500</span>
               </div>
 
               {/* Progress bar */}
               <div className="w-full h-2 rounded-full bg-surface border border-line overflow-hidden">
-                <div className="h-full bg-primary" style={{ width: '28.4%' }} />
+                <div className="h-full bg-primary" style={{ width: '0%' }} />
               </div>
 
               <div className="text-[11px] text-ink-soft">
-                {t('aiBudgetSpent', { spent: '$142', cap: '$500' })}. Platform rate-limits automatically if 95% threshold is reached.
+                {t('aiBudgetSpent', { spent: '$0', cap: '$500' })}. Platform rate-limits automatically if 95% threshold is reached.
               </div>
             </div>
           </div>

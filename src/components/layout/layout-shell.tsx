@@ -1,4 +1,7 @@
+'use client';
+
 import * as React from 'react';
+import { usePathname } from '@/i18n/routing';
 import { Header } from './header';
 import { Footer } from './footer';
 import { MobileBottomTabs } from './mobile-bottom-tabs';
@@ -9,6 +12,19 @@ interface LayoutShellProps {
 }
 
 export function LayoutShell({ children }: LayoutShellProps) {
+  const pathname = usePathname();
+  const isDedicatedWorkspace =
+    pathname.startsWith('/studio') || pathname.startsWith('/admin');
+
+  if (isDedicatedWorkspace) {
+    return (
+      <div className="min-h-screen bg-ivory text-ink selection:bg-primary selection:text-primary-fg">
+        {children}
+        <LazyCommandPalette />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-ivory text-ink selection:bg-primary selection:text-primary-fg">
       <Header />

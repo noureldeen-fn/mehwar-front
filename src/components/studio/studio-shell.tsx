@@ -158,7 +158,7 @@ export function StudioShell({ children, activitySlug: explicitActivity }: Studio
               <BrandWordmark />
             ) : (
               <span className="font-display font-semibold text-lg text-ink">
-                m
+                M
               </span>
             )}
             <Button
