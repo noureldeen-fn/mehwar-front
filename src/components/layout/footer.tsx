@@ -26,9 +26,9 @@ export function Footer() {
 
           {/* Col 1: Platform */}
           <div className="space-y-3 text-start">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-ink">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink">
               {t('colPlatformTitle')}
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm text-ink-soft">
               <li>
                 <Link href="/explore" className="hover:text-ink transition-colors duration-150">
@@ -55,9 +55,9 @@ export function Footer() {
 
           {/* Col 2: Universities */}
           <div className="space-y-3 text-start">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-ink">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink">
               {t('colUniversitiesTitle')}
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm text-ink-soft">
               <li>
                 <span className="hover:text-ink transition-colors duration-150 cursor-default">
@@ -84,9 +84,9 @@ export function Footer() {
 
           {/* Col 3: Ecosystem & Legal */}
           <div className="space-y-3 text-start">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-ink">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink">
               {t('colLegalTitle')}
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm text-ink-soft">
               <li>
                 <span className="hover:text-ink transition-colors duration-150 cursor-pointer">

@@ -33,7 +33,7 @@ export function VerifiedBadge({
       aria-label={`${label} - ${tooltipText}`}
       title={showTooltip ? tooltipText : undefined}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border border-[var(--brass)] bg-[var(--brass)]/10 font-medium text-[var(--brass)] select-none shrink-0',
+        'inline-flex items-center gap-1.5 rounded-full border border-[var(--brass)] bg-[var(--brass)]/10 font-medium text-[var(--brass-text)] select-none shrink-0',
         size === 'sm' ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs',
         className
       )}

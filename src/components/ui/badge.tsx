@@ -10,7 +10,7 @@ const badgeVariants = cva(
         default:
           'border-line bg-ivory text-ink',
         verified:
-          'border-[var(--brass)] bg-[var(--brass)]/10 text-[var(--brass)] font-semibold',
+          'border-[var(--brass)] bg-[var(--brass)]/10 text-[var(--brass-text)] font-semibold',
         nile:
           'border-[var(--nile)] bg-[var(--nile)]/10 text-[var(--nile)]',
         success:
