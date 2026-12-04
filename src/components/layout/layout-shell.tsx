@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Header } from './header';
 import { Footer } from './footer';
 import { MobileBottomTabs } from './mobile-bottom-tabs';
-import { CommandPalette } from './command-palette';
+import { LazyCommandPalette } from './lazy-command-palette';
 
 interface LayoutShellProps {
   children: React.ReactNode;
@@ -17,7 +17,7 @@ export function LayoutShell({ children }: LayoutShellProps) {
       </main>
       <Footer />
       <MobileBottomTabs />
-      <CommandPalette />
+      <LazyCommandPalette />
     </div>
   );
 }

@@ -9,8 +9,9 @@ export const fraunces = Fraunces({
 
 export const reemKufi = Reem_Kufi({
   weight: '600',
-  subsets: ['arabic', 'latin'],
+  subsets: ['arabic'],
   display: 'swap',
+  preload: false,
   variable: '--font-reem-kufi',
 });
 
@@ -25,6 +26,7 @@ export const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
   weight: ['400', '500', '600'],
   subsets: ['arabic'],
   display: 'swap',
+  preload: false,
   variable: '--font-ibm-plex-arabic',
 });
 

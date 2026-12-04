@@ -1,13 +1,18 @@
 'use client';
 
 import * as React from 'react';
+import dynamic from 'next/dynamic';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
 import { Search, Globe, Sun, Moon, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTheme } from '@/providers/theme-provider';
 import { BrandWordmark } from './brand-wordmark';
-import { MobileNav } from './mobile-nav';
+
+const MobileNav = dynamic(
+  () => import('./mobile-nav').then((mod) => mod.MobileNav),
+  { ssr: false }
+);
 
 export function Header() {
   const tNav = useTranslations('nav');
@@ -86,7 +91,7 @@ export function Header() {
           >
             <Globe className="size-3.5 stroke-[1.5] text-ink-soft" />
             <span className="font-medium">
-              {nextLocale === 'ar' ? 'العربية' : 'EN'}
+              {nextLocale === 'AR' ? 'AR' : 'EN'}
             </span>
           </Link>
 
@@ -138,11 +143,13 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      <MobileNav
-        isOpen={mobileNavOpen}
-        onClose={() => setMobileNavOpen(false)}
-      />
+      {/* Mobile Drawer (loaded only when opened) */}
+      {mobileNavOpen && (
+        <MobileNav
+          isOpen={mobileNavOpen}
+          onClose={() => setMobileNavOpen(false)}
+        />
+      )}
     </header>
   );
 }
