@@ -135,7 +135,7 @@ export function StudentWorkspaceClient({
             <div className="rounded-[10px] border border-line bg-ivory/60 p-4">
               <div className="text-xs text-ink-soft font-medium">{t('quickStats.verifiedHours')}</div>
               <div className="text-2xl font-semibold text-ink tabular-nums font-mono mt-1">
-                42
+                0
               </div>
             </div>
             <div className="rounded-[10px] border border-line bg-ivory/60 p-4">

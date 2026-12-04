@@ -6,8 +6,9 @@ export type Locale = (typeof locales)[number];
 
 export const routing = defineRouting({
   locales,
-  defaultLocale: 'ar',
+  defaultLocale: 'en',
   localePrefix: 'always',
+  localeDetection: false,
 });
 
 export const { Link, redirect, usePathname, useRouter, getPathname } =

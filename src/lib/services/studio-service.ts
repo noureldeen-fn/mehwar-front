@@ -89,7 +89,10 @@ export interface CreateTaskInput {
   dueDate: string;
 }
 
-const delay = (ms = 120) => new Promise((resolve) => setTimeout(resolve, ms));
+const delay = (_ms = 0) => {
+  void _ms;
+  return Promise.resolve();
+};
 
 // In-memory session stores (empty until connected to live .NET backend)
 let activitiesStore: Organization[] = [...ORGANIZATIONS];

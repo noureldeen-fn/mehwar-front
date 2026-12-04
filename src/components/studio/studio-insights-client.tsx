@@ -58,7 +58,7 @@ export function StudioInsightsClient({
     {
       key: 'attendance_rate',
       label: t('metricAttendance'),
-      value: '92.4%',
+      value: '0%',
       formula: t('formulaAttendance'),
       color: CHART_PALETTE[0],
       icon: Clock,
@@ -66,7 +66,7 @@ export function StudioInsightsClient({
     {
       key: 'task_on_time_rate',
       label: t('metricTaskOnTime'),
-      value: '88.0%',
+      value: '0%',
       formula: t('formulaTaskOnTime'),
       color: CHART_PALETTE[1],
       icon: CheckSquare,
@@ -74,7 +74,7 @@ export function StudioInsightsClient({
     {
       key: 'session_delivery_rate',
       label: t('metricSessionDelivery'),
-      value: '100.0%',
+      value: '0%',
       formula: t('formulaSessionDelivery'),
       color: CHART_PALETTE[2],
       icon: TrendingUp,
@@ -82,7 +82,7 @@ export function StudioInsightsClient({
     {
       key: 'active_member_rate',
       label: t('metricActiveMembers'),
-      value: '94.2%',
+      value: '0%',
       formula: t('formulaActiveMembers'),
       color: CHART_PALETTE[3],
       icon: Users,
@@ -90,7 +90,7 @@ export function StudioInsightsClient({
     {
       key: 'member_retention',
       label: t('metricMemberRetention'),
-      value: '98.5%',
+      value: '0%',
       formula: t('formulaMemberRetention'),
       color: CHART_PALETTE[4],
       icon: ShieldCheck,
@@ -98,7 +98,7 @@ export function StudioInsightsClient({
     {
       key: 'budget_utilization',
       label: t('metricBudgetUtilization'),
-      value: '58.2%',
+      value: '0%',
       formula: t('formulaBudgetUtilization'),
       color: CHART_PALETTE[5],
       icon: Wallet,
@@ -106,30 +106,18 @@ export function StudioInsightsClient({
     {
       key: 'performance_index',
       label: t('metricPerformanceIndex'),
-      value: '91.8',
+      value: '0',
       formula: t('formulaPerformanceIndex'),
       color: CHART_PALETTE[0],
       icon: BarChart3,
     },
   ];
 
-  // Weekly Telemetry Trend (Direct Data Labels required)
-  const weeklyData = [
-    { week: 'W1', attendance: 88, tasks: 82, delivery: 100 },
-    { week: 'W2', attendance: 91, tasks: 85, delivery: 100 },
-    { week: 'W3', attendance: 89, tasks: 86, delivery: 95 },
-    { week: 'W4', attendance: 93, tasks: 88, delivery: 100 },
-    { week: 'W5', attendance: 92, tasks: 90, delivery: 100 },
-    { week: 'W6', attendance: 94, tasks: 88, delivery: 100 },
-  ];
+  // Weekly Telemetry Trend (empty until backend data arrives)
+  const weeklyData: Array<{ week: string; attendance: number; tasks: number; delivery: number }> = [];
 
   // Track Comparison Data
-  const trackComparisonData = [
-    { name: 'Web & Systems', attendance: 94, tasks: 92, members: 45 },
-    { name: 'Logistics', attendance: 88, tasks: 85, members: 32 },
-    { name: 'Finance', attendance: 91, tasks: 89, members: 12 },
-    { name: 'PR & Media', attendance: 86, tasks: 80, members: 28 },
-  ];
+  const trackComparisonData: Array<{ name: string; attendance: number; tasks: number; members: number }> = [];
 
   return (
     <div className="p-4 md:p-6 lg:p-8 space-y-8 max-w-[1400px] mx-auto">

@@ -93,11 +93,11 @@ export function StudioOverviewClient({
             <Users className="size-4 stroke-[1.5]" />
           </div>
           <div className="text-2xl font-bold text-ink font-mono tabular-nums">
-            {activity.members}
+            0
           </div>
           <div className="text-[11px] text-[var(--nile)] font-medium flex items-center gap-1">
             <TrendingUp className="size-3 stroke-[1.5]" />
-            <span>98.2% retention</span>
+            <span>0% retention</span>
           </div>
         </div>
 
@@ -107,7 +107,7 @@ export function StudioOverviewClient({
             <Clock className="size-4 stroke-[1.5]" />
           </div>
           <div className="text-2xl font-bold text-ink font-mono tabular-nums">
-            92.4%
+            0%
           </div>
           <div className="text-[11px] text-ink-soft">
             (Present + 0.5 * Late) / Expected
@@ -134,10 +134,10 @@ export function StudioOverviewClient({
             <Wallet className="size-4 stroke-[1.5]" />
           </div>
           <div className="text-2xl font-bold text-primary font-mono tabular-nums">
-            {formatEGP(17300000, locale)}
+            {formatEGP(0, locale)}
           </div>
           <div className="text-[11px] text-ink-soft">
-            Available across 3 pockets
+            Available across 0 pockets
           </div>
         </div>
       </div>
