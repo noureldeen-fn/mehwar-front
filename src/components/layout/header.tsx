@@ -91,7 +91,7 @@ export function Header() {
           >
             <Globe className="size-3.5 stroke-[1.5] text-ink-soft" />
             <span className="font-medium">
-              {nextLocale === 'AR' ? 'AR' : 'EN'}
+              {nextLocale === 'ar' ? 'AR' : 'EN'}
             </span>
           </Link>
 
