@@ -1,5 +1,6 @@
 /* Masar Design Tokens - Single Source of Truth */
 :root {
+  color-scheme: light;
   --ink: #121826;
   --ink-soft: #4A5263;
   --ivory: #F6F2EA;
@@ -53,6 +54,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --ivory: #0E131D;
   --surface: #161D2A;
   --ink: #EDE8DE;

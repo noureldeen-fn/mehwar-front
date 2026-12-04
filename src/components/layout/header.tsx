@@ -31,40 +31,48 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-line bg-surface/95 transition-colors duration-150">
-      <div className="max-w-[1200px] mx-auto flex h-16 items-center justify-between ps-4 pe-4 md:ps-6 md:pe-6 lg:ps-8 lg:pe-8">
-        {/* Brand Wordmark (Text-Only, No Graphic Icon) & Primary Nav */}
-        <div className="flex items-center gap-6 lg:gap-8">
+    <header className="sticky top-0 z-40 w-full pt-3 pb-2 ps-4 pe-4 md:ps-6 md:pe-6 lg:ps-8 lg:pe-8">
+      <div className="max-w-[1200px] mx-auto flex h-14 items-center justify-between gap-3 rounded-full border border-line bg-surface px-4 sm:px-5 shadow-token transition-colors duration-150">
+        {/* Brand Wordmark (Text-Only, No Graphic Icon) */}
+        <div className="flex items-center shrink-0">
           <BrandWordmark />
+        </div>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {navLinks.map((item) => (
+        {/* Center Clean Navigation Links with Pill Hover & Active Highlight */}
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
+          {navLinks.map((item) => {
+            const isActive =
+              pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
               <Link
                 key={item.href}
                 href={item.href}
-                className="ps-3 pe-3 py-1.5 text-sm font-medium text-ink-soft hover:text-ink hover:bg-ivory rounded-[8px] transition-colors duration-150"
+                className={
+                  isActive
+                    ? 'ps-4 pe-4 py-1.5 text-xs font-semibold text-primary bg-primary/10 rounded-full transition-all duration-150'
+                    : 'ps-4 pe-4 py-1.5 text-xs font-medium text-ink-soft rounded-full hover:text-primary hover:bg-primary/10 transition-all duration-150'
+                }
               >
                 {item.label}
               </Link>
-            ))}
-          </nav>
-        </div>
+            );
+          })}
+        </nav>
 
-        {/* Search, Controls & Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Quick Search trigger (Linear style) */}
+        {/* Right Controls & Actions (All Pill / Rounded-Full) */}
+        <div className="flex items-center gap-2">
+          {/* Quick Search trigger */}
           <button
             type="button"
             onClick={handleOpenSearch}
-            className="hidden md:flex items-center gap-2 h-9 ps-3 pe-2.5 rounded-[8px] border border-line bg-ivory/80 text-xs text-ink-soft hover:border-ink-soft/40 hover:text-ink transition-colors duration-150 cursor-pointer"
+            className="hidden md:flex items-center gap-2 h-9 ps-3 pe-2.5 rounded-full border border-line bg-ivory/60 text-xs text-ink-soft hover:bg-ivory hover:text-ink transition-all duration-150 cursor-pointer"
             aria-label={tNav('commandSearchPlaceholder')}
           >
-            <Search className="size-4 stroke-[1.5]" />
-            <span className="hidden xl:inline-block max-w-[140px] truncate">
+            <Search className="size-3.5 stroke-[1.5]" />
+            <span className="hidden xl:inline-block max-w-[100px] truncate">
               {tNav('commandSearchPlaceholder')}
             </span>
-            <kbd className="ms-1.5 hidden lg:inline-flex items-center gap-0.5 rounded-[4px] border border-line bg-surface ps-1.5 pe-1.5 py-0.5 text-[10px] font-mono text-ink-soft tabular-nums">
+            <kbd className="ms-0.5 hidden lg:inline-flex items-center gap-0.5 rounded-full border border-line bg-surface ps-2 pe-2 py-0.5 text-[10px] font-mono text-ink-soft tabular-nums">
               {tNav('commandKbd')}
             </kbd>
           </button>
@@ -73,10 +81,10 @@ export function Header() {
           <Link
             href={pathname}
             locale={nextLocale}
-            className="inline-flex items-center gap-1.5 h-9 ps-2.5 pe-2.5 rounded-[8px] border border-line bg-surface text-xs font-medium text-ink hover:bg-ivory transition-colors duration-150"
+            className="inline-flex items-center gap-1.5 h-9 ps-3 pe-3 rounded-full border border-line bg-surface text-xs font-medium text-ink hover:bg-ivory transition-all duration-150"
             aria-label={tNav('toggleLanguage')}
           >
-            <Globe className="size-4 stroke-[1.5] text-ink-soft" />
+            <Globe className="size-3.5 stroke-[1.5] text-ink-soft" />
             <span className="font-medium">
               {nextLocale === 'ar' ? 'العربية' : 'EN'}
             </span>
@@ -88,21 +96,31 @@ export function Header() {
             size="iconSm"
             onClick={toggleTheme}
             aria-label={tNav('themeToggle')}
-            className="size-9"
+            className="size-9 rounded-full transition-all duration-150"
           >
             {resolvedTheme === 'dark' ? (
-              <Sun className="size-4 stroke-[1.5] text-ink" />
+              <Sun className="size-3.5 stroke-[1.5] text-ink" />
             ) : (
-              <Moon className="size-4 stroke-[1.5] text-ink" />
+              <Moon className="size-3.5 stroke-[1.5] text-ink" />
             )}
           </Button>
 
           {/* Auth Action */}
-          <div className="hidden sm:flex items-center gap-2">
-            <Button asChild variant="ghost" size="sm" className="hidden xl:inline-flex">
+          <div className="hidden sm:flex items-center gap-1.5">
+            <Button
+              asChild
+              variant="ghost"
+              size="sm"
+              className="hidden xl:inline-flex h-9 text-xs rounded-full ps-3.5 pe-3.5 hover:bg-ivory"
+            >
               <Link href="/sign-in">{tNav('signIn')}</Link>
             </Button>
-            <Button asChild variant="default" size="sm">
+            <Button
+              asChild
+              variant="default"
+              size="sm"
+              className="h-9 text-xs rounded-full ps-4 pe-4"
+            >
               <Link href="/onboarding">{tNav('getStarted')}</Link>
             </Button>
           </div>
@@ -112,7 +130,7 @@ export function Header() {
             variant="outline"
             size="iconSm"
             onClick={() => setMobileNavOpen(true)}
-            className="lg:hidden size-9"
+            className="lg:hidden size-9 rounded-full"
             aria-label={tNav('openMenu')}
           >
             <Menu className="size-4 stroke-[1.5]" />
