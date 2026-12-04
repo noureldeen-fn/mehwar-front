@@ -22,22 +22,22 @@ export function HeroSection() {
   const stats = [
     {
       label: t('statOrganizations'),
-      value: t('statOrganizationsValue'),
+      value: '0',
       icon: Building2,
     },
     {
       label: t('statEvents'),
-      value: t('statEventsValue'),
+      value: '0',
       icon: Calendar,
     },
     {
       label: t('statUniversities'),
-      value: t('statUniversitiesValue'),
+      value: '0',
       icon: GraduationCap,
     },
     {
       label: t('statStudents'),
-      value: t('statStudentsValue'),
+      value: '0',
       icon: Users,
     },
   ];

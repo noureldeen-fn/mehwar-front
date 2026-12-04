@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { setRequestLocale } from 'next-intl/server';
 import { ExploreClient } from '@/components/explore/explore-client';
-import { EVENTS, UNIVERSITIES } from '@/lib/data';
+import { UNIVERSITIES } from '@/lib/data';
 
 export default async function ExplorePage({
   params,
@@ -13,7 +13,7 @@ export default async function ExplorePage({
 
   return (
     <div className="py-6">
-      <ExploreClient initialEvents={EVENTS} universities={UNIVERSITIES} />
+      <ExploreClient initialEvents={[]} universities={UNIVERSITIES} />
     </div>
   );
 }

@@ -12,40 +12,14 @@ export function OrgsSection() {
   const t = useTranslations('featuredOrgs');
   const tCommon = useTranslations('common');
 
-  const organizations = [
-    {
-      slug: 'ieee-cairo',
-      name: t('org1Name'),
-      university: t('org1Uni'),
-      category: t('org1Category'),
-      description: t('org1Desc'),
-      members: t('org1Members'),
-    },
-    {
-      slug: 'enactus-ainshams',
-      name: t('org2Name'),
-      university: t('org2Uni'),
-      category: t('org2Category'),
-      description: t('org2Desc'),
-      members: t('org2Members'),
-    },
-    {
-      slug: 'gdg-auc',
-      name: t('org3Name'),
-      university: t('org3Uni'),
-      category: t('org3Category'),
-      description: t('org3Desc'),
-      members: t('org3Members'),
-    },
-    {
-      slug: 'racing-alex',
-      name: t('org4Name'),
-      university: t('org4Uni'),
-      category: t('org4Category'),
-      description: t('org4Desc'),
-      members: t('org4Members'),
-    },
-  ];
+  const organizations: Array<{
+    slug: string;
+    name: string;
+    university: string;
+    category: string;
+    description: string;
+    members: string;
+  }> = [];
 
   return (
     <section id="organizations" className="space-y-6 pt-10">
@@ -71,6 +45,11 @@ export function OrgsSection() {
       </div>
 
       {/* Grid of Verified Clubs (Read.cv / Luma style) */}
+      {organizations.length === 0 ? (
+        <div className="rounded-[12px] border border-line bg-surface p-8 text-center text-xs text-ink-soft">
+          {tCommon('emptyDescription')}
+        </div>
+      ) : (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {organizations.map((org, idx) => (
           <Card key={idx} className="flex flex-col justify-between hover:border-ink-soft/40 transition-colors">
@@ -118,6 +97,7 @@ export function OrgsSection() {
           </Card>
         ))}
       </div>
+      )}
     </section>
   );
 }

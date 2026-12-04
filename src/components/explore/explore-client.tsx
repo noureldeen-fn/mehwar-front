@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { EventItem, UniversityItem } from '@/lib/data';
 import { VerifiedBadge } from '@/components/ui/verified-badge';
@@ -23,6 +23,8 @@ export interface ExploreClientProps {
 
 export function ExploreClient({ initialEvents, universities }: ExploreClientProps) {
   const t = useTranslations('explore');
+  const tCommon = useTranslations('common');
+  const locale = useLocale();
 
   const [searchQuery, setSearchQuery] = React.useState('');
   const [selectedUniversity, setSelectedUniversity] = React.useState<string>('all');
@@ -157,7 +159,7 @@ export function ExploreClient({ initialEvents, universities }: ExploreClientProp
         <EmptyState
           title={t('emptyTitle')}
           description={t('emptyDesc')}
-          actionLabel="مسح عوامل التصفية"
+          actionLabel={tCommon('reset')}
           onAction={handleResetFilters}
         />
       ) : (
@@ -173,7 +175,7 @@ export function ExploreClient({ initialEvents, universities }: ExploreClientProp
                   {/* Card Header: Category & Seats Badge */}
                   <div className="flex items-center justify-between gap-2">
                     <span className="px-2.5 py-0.5 rounded-full bg-ivory text-ink-soft border border-line text-xs font-medium">
-                      {ev.categoryAr}
+                      {locale === 'ar' ? ev.categoryAr : ev.category}
                     </span>
 
                     <span
@@ -192,13 +194,13 @@ export function ExploreClient({ initialEvents, universities }: ExploreClientProp
 
                   {/* Title */}
                   <h3 className="font-display text-lg font-semibold text-ink leading-snug">
-                    {ev.nameAr}
+                    {locale === 'ar' ? ev.nameAr : ev.name}
                   </h3>
 
                   {/* Host Organization */}
                   <div className="flex items-center gap-2 text-xs">
                     <span className="text-ink-soft block font-medium truncate">
-                      {ev.hostClubAr}
+                      {locale === 'ar' ? ev.hostClubAr : ev.hostClub}
                     </span>
                     <VerifiedBadge size="sm" showTooltip={false} />
                   </div>
@@ -212,7 +214,9 @@ export function ExploreClient({ initialEvents, universities }: ExploreClientProp
 
                     <div className="flex items-center gap-2 truncate">
                       <MapPin className="size-3.5 text-primary shrink-0" strokeWidth={1.5} />
-                      <span className="text-ink truncate">{ev.locationAr}</span>
+                      <span className="text-ink truncate">
+                        {locale === 'ar' ? ev.locationAr : ev.location}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -225,7 +229,7 @@ export function ExploreClient({ initialEvents, universities }: ExploreClientProp
 
                   <Button asChild variant="default" size="sm" className="gap-1.5">
                     <Link href={`/e/${ev.slug}`}>
-                      <span>حجز مقعد</span>
+                      <span>{tCommon('details')}</span>
                       <ArrowRight className="size-3.5 rtl:rotate-180" strokeWidth={1.5} />
                     </Link>
                   </Button>

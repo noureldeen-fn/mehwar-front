@@ -22,63 +22,17 @@ export function EventsSection() {
 
   const [searchQuery, setSearchQuery] = React.useState('');
 
-  const events = [
-    {
-      id: '1',
-      slug: 'ai-hackathon-2026',
-      name: t('event1Name'),
-      host: t('event1Host'),
-      university: t('event1Uni'),
-      category: t('event1Category'),
-      date: t('event1Date'),
-      capacity: t('event1Capacity'),
-      status: 'open',
-    },
-    {
-      id: '2',
-      slug: 'industrial-summit-2026',
-      name: t('event2Name'),
-      host: t('event2Host'),
-      university: t('event2Uni'),
-      category: t('event2Category'),
-      date: t('event2Date'),
-      capacity: t('event2Capacity'),
-      status: 'upcoming',
-    },
-    {
-      id: '3',
-      slug: 'sustainable-enterprise-expo',
-      name: t('event3Name'),
-      host: t('event3Host'),
-      university: t('event3Uni'),
-      category: t('event3Category'),
-      date: t('event3Date'),
-      capacity: t('event3Capacity'),
-      status: 'soldOut',
-    },
-    {
-      id: '4',
-      slug: 'formula-student-trials',
-      name: t('event4Name'),
-      host: t('event4Host'),
-      university: t('event4Uni'),
-      category: t('event4Category'),
-      date: t('event4Date'),
-      capacity: t('event4Capacity'),
-      status: 'open',
-    },
-    {
-      id: '5',
-      slug: 'industrial-summit-2026',
-      name: t('event5Name'),
-      host: t('event5Host'),
-      university: t('event5Uni'),
-      category: t('event5Category'),
-      date: t('event5Date'),
-      capacity: t('event5Capacity'),
-      status: 'upcoming',
-    },
-  ];
+  const events: Array<{
+    id: string;
+    slug: string;
+    name: string;
+    host: string;
+    university: string;
+    category: string;
+    date: string;
+    capacity: string;
+    status: string;
+  }> = [];
 
   const filteredEvents = events.filter((item) => {
     const matchesSearch =

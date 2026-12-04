@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getMessages } from 'next-intl/server';
 import { routing, type Locale } from '@/i18n/routing';
@@ -52,14 +53,10 @@ export default async function LocaleLayout({
       className={fontVariables}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('masar-theme')||localStorage.getItem('mehwar-theme');var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.classList.add('dark');}}catch(e){}})();`,
-          }}
-        />
-      </head>
       <body className="min-h-screen bg-ivory text-ink antialiased">
+        <Script id="masar-theme-init" strategy="beforeInteractive">
+          {`(function(){try{var t=localStorage.getItem('masar-theme')||localStorage.getItem('mehwar-theme');var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.classList.add('dark');}}catch(e){}})();`}
+        </Script>
         <AppProviders locale={locale} messages={messages}>
           <LayoutShell>{children}</LayoutShell>
         </AppProviders>
