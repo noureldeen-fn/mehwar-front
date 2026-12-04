@@ -455,7 +455,7 @@ export function StudioMembersClient({
 
       {/* Invite Member Modal (MEH-41) */}
       {inviteOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 backdrop-blur-[1px] p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4">
           <div className="w-full max-w-md rounded-[12px] border border-line bg-surface p-6 shadow-token space-y-4">
             <div className="flex items-center justify-between border-b border-line pb-3">
               <h3 className="font-display text-base font-bold text-ink">

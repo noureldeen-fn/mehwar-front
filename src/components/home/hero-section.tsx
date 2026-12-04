@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { MapGlimpseCard } from './map-glimpse-card';
 import {
   Compass,
   LayoutDashboard,
@@ -70,12 +69,12 @@ export function HeroSection() {
           {t('subtitle')}
         </p>
 
-        {/* Primary Call to Actions: "Explore the city" (/map) & "Bring your activity" (/studio) */}
+        {/* Primary Call to Actions: "Explore Activities" (/explore) & "Bring your activity" (/studio) */}
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Button asChild variant="default" size="lg" className="h-12 ps-6 pe-6 gap-2">
-            <Link href="/map">
+            <Link href="/explore">
               <Compass className="size-4" strokeWidth={1.5} />
-              <span>{tLanding('ctaMap')}</span>
+              <span>{t('ctaExplore')}</span>
             </Link>
           </Button>
 
@@ -87,9 +86,6 @@ export function HeroSection() {
           </Button>
         </div>
       </div>
-
-      {/* Map Glimpse Preview Card */}
-      <MapGlimpseCard />
 
       {/* KPI Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-4">

@@ -23,7 +23,6 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
 
   const navItems = [
     { href: '/explore', label: tNav('explore') },
-    { href: '/map', label: tNav('map') },
     { href: '/studio', label: tNav('studio') },
     { href: '/me', label: tNav('myWorkspace') },
     { href: '/sign-in', label: tNav('signIn') },

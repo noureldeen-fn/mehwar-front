@@ -59,7 +59,7 @@ export function MapIsometricBuilding({
       >
         {/* Roof Flag (Vermilion #C23B22) for Open Recruitment */}
         {hasRoofFlag && (
-          <g className="animate-bounce" style={{ animationDuration: '3s' }}>
+          <g>
             <line
               x1={width / 2}
               y1={14}

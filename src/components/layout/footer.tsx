@@ -36,7 +36,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/map" className="hover:text-ink transition-colors duration-150">
+                <Link href="/explore" className="hover:text-ink transition-colors duration-150">
                   {t('colPlatformLinks.directory')}
                 </Link>
               </li>

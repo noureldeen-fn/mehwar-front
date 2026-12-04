@@ -11,7 +11,6 @@ import {
   ShieldAlert,
   CheckCircle2,
   Lock,
-  Compass,
   Calendar,
   Sparkles,
 } from 'lucide-react';
@@ -98,16 +97,6 @@ export function OnboardingFlow() {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
             <Button
               variant="default"
-              size="lg"
-              onClick={() => router.push('/map')}
-              className="gap-2"
-            >
-              <Compass className="size-4" strokeWidth={1.5} />
-              <span>{t('goToMap')}</span>
-            </Button>
-
-            <Button
-              variant="outline"
               size="lg"
               onClick={() => router.push('/explore')}
               className="gap-2"

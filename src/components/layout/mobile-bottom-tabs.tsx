@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
-import { Home, Compass, Calendar, LayoutDashboard, User } from 'lucide-react';
+import { Home, Calendar, LayoutDashboard, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function MobileBottomTabs() {
@@ -16,12 +16,6 @@ export function MobileBottomTabs() {
       label: tNav('tabHome'),
       icon: Home,
       isActive: pathname === '/' || pathname === '',
-    },
-    {
-      href: '/map',
-      label: tNav('map'),
-      icon: Compass,
-      isActive: pathname.startsWith('/map'),
     },
     {
       href: '/explore',

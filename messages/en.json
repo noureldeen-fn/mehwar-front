@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Masar | The Unified Platform for University Student Activities in Egypt and MENA",
+    "title": "Masar | The Unified Platform for University Student Activities in Egypt",
     "description": "Enterprise-grade digital infrastructure for student unions, collegiate clubs, event operations, and activity verification"
   },
   "brand": {
@@ -77,7 +77,7 @@
   },
   "hero": {
     "eyebrow": "Infrastructure for Campus Life",
-    "title": "The Student Activity Hub for Egypt and MENA Universities",
+    "title": "The Student Activity Hub for Egyptian Universities",
     "subtitle": "A unified platform connecting collegiate societies, student unions, and academic summits under rigorous governance standards and verified institutional channels",
     "ctaExplore": "Explore Activities",
     "ctaStudio": "Enter Activity Studio",
@@ -187,7 +187,7 @@
   },
   "organizationsPage": {
     "title": "Directory of Student Organizations",
-    "subtitle": "Central repository of verified collegiate societies across Egyptian and MENA universities",
+    "subtitle": "Central repository of verified collegiate societies across Egyptian universities",
     "searchPlaceholder": "Search by organization name, university, or discipline...",
     "filterUniversity": "University",
     "filterCategory": "Field",
@@ -473,7 +473,7 @@
     }
   },
   "footer": {
-    "description": "Masar is the enterprise platform for student governance, event logistics, and institutional accreditation across Egyptian and MENA university campuses.",
+    "description": "Masar is the enterprise platform for student governance, event logistics, and institutional accreditation across Egyptian university campuses.",
     "colPlatformTitle": "Platform",
     "colPlatformLinks": {
       "explore": "Explore Gatherings",
@@ -503,7 +503,7 @@
       "security": "Platform Security Standards"
     },
     "copyright": "All rights reserved. Masar Student Activities Platform 2026",
-    "regionNotice": "Arab Republic of Egypt and MENA Region"
+    "regionNotice": "Arab Republic of Egypt"
   },
   "apiErrors": {
     "ERR_INTERNAL": "An unexpected server error occurred, please try again later",

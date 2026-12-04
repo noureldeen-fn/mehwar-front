@@ -102,26 +102,7 @@ const delay = (ms = 120) => new Promise((resolve) => setTimeout(resolve, ms));
 // In-memory session stores seeded from static data
 let activitiesStore: Organization[] = [...ORGANIZATIONS];
 let membersStore: StudioMember[] = [...STUDIO_MEMBERS];
-let invitesStore: StudioInvite[] = [
-  {
-    id: 'inv-1',
-    email: 'hana.elmasry@eng.cu.edu.eg',
-    role: 'Track Head',
-    track: 'Web & Systems Track',
-    invitedBy: 'Karim Khaled Abdelrahman',
-    sentAt: '2026-11-20',
-    status: 'pending',
-  },
-  {
-    id: 'inv-2',
-    email: 'mostafa.adel@eng.cu.edu.eg',
-    role: 'Member',
-    track: 'Logistics & Venue Operations',
-    invitedBy: 'Karim Khaled Abdelrahman',
-    sentAt: '2026-11-22',
-    status: 'pending',
-  },
-];
+let invitesStore: StudioInvite[] = [];
 let sessionsStore: StudioSession[] = [...STUDIO_SESSIONS];
 const sessionRosterStore: Record<string, Record<string, 'present' | 'late' | 'absent'>> = {
   'ses-1': {
@@ -147,41 +128,7 @@ let pocketsStore: StudioPocket[] = [...STUDIO_POCKETS];
 let ledgerStore: StudioLedgerEntry[] = [...STUDIO_LEDGER];
 let expensesStore: StudioExpenseRequest[] = [...STUDIO_EXPENSES];
 let isPeriodOpenStore = true;
-let registrantsStore: EventRegistrant[] = [
-  {
-    id: 'reg-1',
-    name: 'Nour El-Din Mahmoud',
-    university: 'Cairo University',
-    ticketId: 'MSR-TKT-0941',
-    seat: 'Zone A - Seat 12',
-    status: 'confirmed',
-  },
-  {
-    id: 'reg-2',
-    name: 'Seif El-Din Osman',
-    university: 'Ain Shams University',
-    ticketId: 'MSR-TKT-1182',
-    seat: 'Zone B - Seat 04',
-    status: 'confirmed',
-  },
-  {
-    id: 'reg-3',
-    name: 'Laila Mostafa Radwan',
-    university: 'AUC',
-    ticketId: 'MSR-TKT-0419',
-    seat: 'Zone A - Seat 22',
-    status: 'attended',
-    checkInTime: '10:14 AM',
-  },
-  {
-    id: 'reg-4',
-    name: 'Ahmed Hesham Galal',
-    university: 'Cairo University',
-    ticketId: 'MSR-TKT-2004',
-    seat: 'Zone C - Seat 08',
-    status: 'confirmed',
-  },
-];
+let registrantsStore: EventRegistrant[] = [];
 let verificationQueueStore: AdminVerificationItem[] = [...ADMIN_VERIFICATION_QUEUE];
 let placementsStore: BuildingPlacement[] = [...MAP_PLACEMENTS];
 let adminFlagsStore: AdminFeatureFlags = {

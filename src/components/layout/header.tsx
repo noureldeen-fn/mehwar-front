@@ -20,7 +20,6 @@ export function Header() {
 
   const navLinks = [
     { href: '/explore', label: tNav('explore') },
-    { href: '/map', label: tNav('map') },
     { href: '/studio', label: tNav('studio') },
     { href: '/me', label: tNav('myWorkspace') },
   ];
