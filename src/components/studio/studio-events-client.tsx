@@ -97,6 +97,13 @@ export function StudioEventsClient({
       </div>
 
       {/* Active Events Overview Card */}
+      {!activeEvent ? (
+        <div className="rounded-[12px] border border-line bg-surface p-8 text-center text-xs text-ink-soft">
+          {locale === 'ar'
+            ? 'لا توجد فعاليات مسجلة حالياً.'
+            : 'No active events registered yet.'}
+        </div>
+      ) : (
       <div className="rounded-[12px] border border-line bg-surface p-5 shadow-token space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
@@ -188,6 +195,7 @@ export function StudioEventsClient({
           </div>
         </div>
       </div>
+      )}
 
       {/* QR TICKET SCANNER / CHECK-IN INTERFACE MODAL */}
       {scannerOpen && (
@@ -220,7 +228,7 @@ export function StudioEventsClient({
 
             {/* Simulated Live Scan Camera Frame */}
             <div className="rounded-[12px] border-2 border-dashed border-primary/40 bg-ivory/60 p-6 flex flex-col items-center justify-center text-center space-y-2">
-              <QrCode className="size-16 text-primary stroke-[1.2] animate-pulse" />
+              <QrCode className="size-16 text-primary stroke-[1.2]" />
               <div className="text-xs font-mono text-ink-soft">
                 Camera Scanner Active
               </div>

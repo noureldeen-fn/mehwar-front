@@ -434,7 +434,7 @@ export function StudioWalletClient({
                   className={cn(
                     'p-2 rounded-[6px] border text-[11px] font-semibold',
                     exp.currentStep === 'track_head'
-                      ? 'border-primary bg-primary/10 text-primary animate-pulse'
+                      ? 'border-primary bg-primary/10 text-primary'
                       : exp.trackHeadApproved
                       ? 'border-[var(--success)] bg-[var(--success)]/10 text-[var(--success)]'
                       : 'border-line bg-ivory text-ink-soft'
@@ -446,7 +446,7 @@ export function StudioWalletClient({
                   className={cn(
                     'p-2 rounded-[6px] border text-[11px] font-semibold',
                     exp.currentStep === 'treasurer'
-                      ? 'border-primary bg-primary/10 text-primary animate-pulse'
+                      ? 'border-primary bg-primary/10 text-primary'
                       : exp.treasurerApproved
                       ? 'border-[var(--success)] bg-[var(--success)]/10 text-[var(--success)]'
                       : 'border-line bg-ivory text-ink-soft'

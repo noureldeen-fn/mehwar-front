@@ -22,7 +22,7 @@ import {
   Circle,
   ExternalLink,
   ShieldCheck,
-  Sparkles,
+  Award,
   GraduationCap,
   Bookmark,
   X,
@@ -105,7 +105,7 @@ export function StudentWorkspaceClient({
             <div className="flex flex-wrap items-center gap-2.5">
               <Button asChild variant="outline" size="sm" className="h-10 min-h-[44px]">
                 <Link href={`/p/${profile.handle}`}>
-                  <Sparkles className="size-4 stroke-[1.5] text-primary me-1.5" />
+                  <Award className="size-4 stroke-[1.5] text-primary me-1.5" />
                   {t('viewPublicProfile')}
                 </Link>
               </Button>

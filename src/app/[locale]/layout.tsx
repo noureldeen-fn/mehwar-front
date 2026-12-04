@@ -52,6 +52,13 @@ export default async function LocaleLayout({
       className={fontVariables}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('masar-theme')||localStorage.getItem('mehwar-theme');var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-ivory text-ink antialiased">
         <AppProviders locale={locale} messages={messages}>
           <LayoutShell>{children}</LayoutShell>

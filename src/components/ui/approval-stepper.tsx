@@ -112,7 +112,7 @@ export function ApprovalStepper({
                   <X className="size-4" strokeWidth={2} />
                 )}
                 {step.status === 'current' && (
-                  <Clock className="size-4 animate-pulse" strokeWidth={2} />
+                  <Clock className="size-4" strokeWidth={2} />
                 )}
                 {step.status === 'upcoming' && (
                   <span className="tabular-nums">{idx + 1}</span>

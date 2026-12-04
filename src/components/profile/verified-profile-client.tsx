@@ -18,7 +18,6 @@ import {
   FileDown,
   GraduationCap,
   Building2,
-  Sparkles,
   Award,
   X,
   Copy,
@@ -392,7 +391,7 @@ export function VerifiedProfileClient({
             {suggestedSkills.length > 0 && (
               <div className="rounded-[12px] border border-line bg-ivory/50 p-5 md:p-6 space-y-4">
                 <div className="flex items-start gap-3">
-                  <Sparkles className="size-5 text-primary stroke-[1.5] shrink-0 mt-0.5" />
+                  <Award className="size-5 text-primary stroke-[1.5] shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-display font-semibold text-ink text-base">
                       {t('skills.suggestedSectionTitle')}

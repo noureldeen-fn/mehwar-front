@@ -12,7 +12,7 @@ import {
   CheckCircle2,
   Lock,
   Calendar,
-  Sparkles,
+  SlidersHorizontal,
 } from 'lucide-react';
 
 export function OnboardingFlow() {
@@ -238,7 +238,7 @@ export function OnboardingFlow() {
                 {isUnder18 ? (
                   <Lock className="size-4 text-[var(--danger)]" strokeWidth={1.5} />
                 ) : (
-                  <Sparkles className="size-4 text-primary" strokeWidth={1.5} />
+                  <SlidersHorizontal className="size-4 text-primary" strokeWidth={1.5} />
                 )}
                 <span className="text-xs font-semibold text-ink">
                   الترشيح الذكي للأنشطة والمسابقات

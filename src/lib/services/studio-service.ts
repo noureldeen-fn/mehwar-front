@@ -9,14 +9,6 @@
 import {
   ORGANIZATIONS,
   UNIVERSITIES,
-  STUDIO_MEMBERS,
-  STUDIO_SESSIONS,
-  STUDIO_TASKS,
-  STUDIO_POCKETS,
-  STUDIO_LEDGER,
-  STUDIO_EXPENSES,
-  STUDIO_APPLICANTS,
-  ADMIN_VERIFICATION_QUEUE,
   MAP_PLACEMENTS,
   Organization,
   StudioMember,
@@ -99,37 +91,20 @@ export interface CreateTaskInput {
 
 const delay = (ms = 120) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// In-memory session stores seeded from static data
+// In-memory session stores (empty until connected to live .NET backend)
 let activitiesStore: Organization[] = [...ORGANIZATIONS];
-let membersStore: StudioMember[] = [...STUDIO_MEMBERS];
+let membersStore: StudioMember[] = [];
 let invitesStore: StudioInvite[] = [];
-let sessionsStore: StudioSession[] = [...STUDIO_SESSIONS];
-const sessionRosterStore: Record<string, Record<string, 'present' | 'late' | 'absent'>> = {
-  'ses-1': {
-    'mem-1': 'present',
-    'mem-2': 'present',
-    'mem-3': 'present',
-    'mem-4': 'late',
-    'mem-5': 'present',
-    'mem-6': 'absent',
-  },
-  'ses-2': {
-    'mem-1': 'present',
-    'mem-2': 'present',
-    'mem-3': 'late',
-    'mem-4': 'present',
-    'mem-5': 'present',
-    'mem-6': 'absent',
-  },
-};
-let tasksStore: StudioTask[] = [...STUDIO_TASKS];
-let applicantsStore: StudioApplicant[] = [...STUDIO_APPLICANTS];
-let pocketsStore: StudioPocket[] = [...STUDIO_POCKETS];
-let ledgerStore: StudioLedgerEntry[] = [...STUDIO_LEDGER];
-let expensesStore: StudioExpenseRequest[] = [...STUDIO_EXPENSES];
+let sessionsStore: StudioSession[] = [];
+const sessionRosterStore: Record<string, Record<string, 'present' | 'late' | 'absent'>> = {};
+let tasksStore: StudioTask[] = [];
+let applicantsStore: StudioApplicant[] = [];
+let pocketsStore: StudioPocket[] = [];
+let ledgerStore: StudioLedgerEntry[] = [];
+let expensesStore: StudioExpenseRequest[] = [];
 let isPeriodOpenStore = true;
 let registrantsStore: EventRegistrant[] = [];
-let verificationQueueStore: AdminVerificationItem[] = [...ADMIN_VERIFICATION_QUEUE];
+let verificationQueueStore: AdminVerificationItem[] = [];
 let placementsStore: BuildingPlacement[] = [...MAP_PLACEMENTS];
 let adminFlagsStore: AdminFeatureFlags = {
   liveScanner: true,

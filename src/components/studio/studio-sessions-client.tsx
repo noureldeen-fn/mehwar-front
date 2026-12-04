@@ -258,6 +258,13 @@ export function StudioSessionsClient({
       </div>
 
       {/* Main Sessions Layout: Active Session Selector & Attendance Roster */}
+      {!activeSession ? (
+        <div className="rounded-[12px] border border-line bg-surface p-8 text-center text-xs text-ink-soft">
+          {locale === 'ar'
+            ? 'لا توجد جلسات مجدولة حالياً. اضغط على «جدولة جلسة جديدة» للبدء.'
+            : 'No scheduled sessions yet. Click "Schedule New Session" to begin.'}
+        </div>
+      ) : (
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Sessions List */}
         <div className="space-y-3">
@@ -428,6 +435,7 @@ export function StudioSessionsClient({
           </div>
         </div>
       </div>
+      )}
 
       {/* FULL-SCREEN PROJECTION MODE MODAL */}
       {projectorOpen && (

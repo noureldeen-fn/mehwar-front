@@ -1285,27 +1285,27 @@ export function getStudentProfileByHandle(handle: string): StudentProfile | unde
 }
 
 export function getStudentTickets(): StudentTicket[] {
-  return STUDENT_TICKETS;
+  return [];
 }
 
 export function getStudentActivities(): StudentActivityMembership[] {
-  return STUDENT_ACTIVITIES;
+  return [];
 }
 
 export function getStudentSavedOpportunities(): SavedOpportunity[] {
-  return SAVED_OPPORTUNITIES;
+  return [];
 }
 
 export function getStudentTimeline(): VerifiedTimelineItem[] {
-  return VERIFIED_TIMELINE_ITEMS;
+  return [];
 }
 
 export function getStudentSkills(): SkillWithEvidence[] {
-  return STUDENT_SKILLS;
+  return [];
 }
 
 export function getStudentCertificates(): VerifiedCertificate[] {
-  return VERIFIED_CERTIFICATES;
+  return [];
 }
 
 export interface StudioMember {
@@ -1773,35 +1773,35 @@ export const ADMIN_VERIFICATION_QUEUE: AdminVerificationItem[] = [
 ];
 
 export function getStudioMembers(): StudioMember[] {
-  return STUDIO_MEMBERS;
+  return [];
 }
 
 export function getStudioSessions(): StudioSession[] {
-  return STUDIO_SESSIONS;
+  return [];
 }
 
 export function getStudioTasks(): StudioTask[] {
-  return STUDIO_TASKS;
+  return [];
 }
 
 export function getStudioPockets(): StudioPocket[] {
-  return STUDIO_POCKETS;
+  return [];
 }
 
 export function getStudioLedger(): StudioLedgerEntry[] {
-  return STUDIO_LEDGER;
+  return [];
 }
 
 export function getStudioExpenses(): StudioExpenseRequest[] {
-  return STUDIO_EXPENSES;
+  return [];
 }
 
 export function getStudioApplicants(): StudioApplicant[] {
-  return STUDIO_APPLICANTS;
+  return [];
 }
 
 export function getAdminVerificationQueue(): AdminVerificationItem[] {
-  return ADMIN_VERIFICATION_QUEUE;
+  return [];
 }
 
 
